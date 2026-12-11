@@ -84,6 +84,14 @@ button.heart{font-size:23px;border:0;background:transparent;color:#a97945;paddin
 .pwa-steps{margin:0;padding-inline-start:20px;line-height:2}
 .pwa-status{padding:10px 12px;background:#eaf0e7;color:#254739;border-radius:12px;font-size:13px;line-height:1.8}
 .pwa-status.offline{background:#fff2d8;color:#785521}
+/* Featured current mansion is the first home card; traditional date reference only. */
+.mansion-today-card{background:linear-gradient(150deg,#fffdf5,#f2f7ef);border:1px solid #d8e5d8}
+.mansion-today-card h2{margin:0}
+.mansion-today-name{font-size:clamp(29px,7vw,39px);font-weight:850;line-height:1.4;color:var(--green);padding:2px 0}
+.mansion-today-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mansion-today-grid>div{border-radius:12px;background:#e9f0e6;padding:11px;display:grid;gap:4px;min-width:0}
+.mansion-today-grid strong{font-size:16px;color:#183f32}
+.mansion-today-grid .caption{font-size:11px}
 </style>
 </head>
 <body>
@@ -101,6 +109,19 @@ button.heart{font-size:23px;border:0;background:transparent;color:#a97945;paddin
 </header>
 <section id="home" class="tab active">
 <div id="pwaConnectivity" role="status" aria-live="polite" class="pwa-compact">🌿 تجهيز حالة الاتصال والتثبيت…</div>
+
+  <article class="card gap mansion-today-card" aria-labelledby="mansionTodayHeading">
+    <div class="row wrap"><h2 id="mansionTodayHeading">🌙 المنزل الحالي</h2><span class="tag gold" id="mansionTodayDate">تاريخ اليوم</span></div>
+    <div class="mansion-today-name" id="mansionTodayName" aria-live="polite">—</div>
+    <div class="row wrap"><span class="tag gold" id="mansionTodaySeason">الموسم: —</span><span class="caption" id="mansionTodayCity">حسب تاريخ المدينة المختارة</span></div>
+    <div class="mansion-today-grid">
+      <div><span class="caption">بداية المنزل</span><strong id="mansionTodayStart">—</strong></div>
+      <div><span class="caption">المنزل التالي</span><strong id="mansionTodayNextName">—</strong></div>
+    </div>
+    <div class="info" id="mansionTodayNextInfo">—</div>
+    <div class="caption">توقيت تقريبي من التقويم الشعبي النجدي المرجعي، وليس رصداً فلكياً للنجوم أو تقويماً محلياً خاصاً بكل مدينة.</div>
+    <button class="btn" type="button" onclick="showTab('mansions')">استكشف المنازل الـ28</button>
+  </article>
   <div class="card gap weather-card" aria-label="الوقت والطقس الحالي حسب المدينة">
     <div class="row wrap"><div class="weather-title"><span style="font-size:23px">🌦️</span><h2>الوقت والطقس الآن</h2></div><span class="tag gold">بيانات نموذج طقس عند توفر الإنترنت</span></div>
     <div class="fieldgroup"><label for="cityWeather">مدينة الطقس والتوقيت</label><select id="cityWeather" class="field" onchange="changeCity(this.value)"></select></div>
@@ -306,7 +327,20 @@ async function shareProverb(id){let p=PROVERBS.find(x=>x.id===id);if(!p)return;l
 ${p.meaning}
 أنواء العرب — تصميم وإشراف: سليمان اليونس`;try{if(navigator.share){await navigator.share({title:'أنواء العرب — مثل شعبي',text:content});return}if(navigator.clipboard){await navigator.clipboard.writeText(content);alert('تم نسخ المثل.');return}}catch(e){if(e.name==='AbortError')return}window.prompt('انسخ المثل:',content)}
 
-function renderHome(){ renderMonth(); $('dateHome').value=state.date;$('cityHome').value=state.city;
+function renderCurrentMansion(){
+ const today=localToday(),r=stationAt(today);
+ const tag=$('mansionTodayDate'); if(!tag||!r.current||!r.next)return;
+ tag.textContent=prettyDate(today);
+ tag.dataset.day=today;
+ $('mansionTodayName').textContent=r.current.name;
+ $('mansionTodaySeason').textContent='الموسم: '+r.current.season;
+ $('mansionTodayCity').textContent='حسب تاريخ '+state.city;
+ $('mansionTodayStart').textContent=prettyDate(isoDate(r.current.time));
+ $('mansionTodayNextName').textContent=r.next.name;
+ $('mansionTodayNextInfo').textContent='يبدأ '+r.next.name+' في '+prettyDate(isoDate(r.next.time))+'، بعد '+r.days+' يوم.';
+}
+
+function renderHome(){ renderCurrentMansion(); renderMonth(); $('dateHome').value=state.date;$('cityHome').value=state.city;
  let r=stationAt(state.date);$('nowStation').textContent=r.current.name;$('nowSeason').textContent=r.current.season;$('nextSeason').textContent=`المنزلة التالية: ${r.next.name} في ${prettyDate(isoDate(r.next.time))}، بعد ${r.days} يوم. (تقويم شعبي مرجعي)`;
  renderHomeProverb();
  let mo=Number(state.date.slice(5,7));let candidates=CROPS.filter(c=>months(c).includes(mo));
@@ -331,6 +365,7 @@ function updateCityClock(){
  $('cityClock').textContent=new Intl.DateTimeFormat('ar-SA',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:tz}).format(now);
  $('cityDate').textContent=new Intl.DateTimeFormat('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(now);
  if($('homeProverb')?.dataset.key?.split('|')[0]!==localToday())renderHomeProverb();
+ if($('mansionTodayDate')?.dataset.day!==localToday())renderCurrentMansion();
 }
 const wmo = code => {
  if(code===0)return ['صحو','☀️'];
