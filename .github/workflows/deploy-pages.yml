@@ -29,6 +29,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Allow uploaded artifact to become available
+        run: sleep 10
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
