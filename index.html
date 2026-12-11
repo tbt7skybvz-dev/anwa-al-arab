@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أنواء العرب">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="description" content="تقويم الأنواء الشعبي والمواسم والأمثال ومواعيد الزراعة للخليج والشام مع طقس المدن.">
+<title>أنواء العرب — النموذج التجريبي 0.11</title>
+<style>
+:root{--green:#173f35;--green2:#285848;--gold:#c49a56;--cream:#f5eedd;--muted:#65786d;--white:#fff;--border:#e4e8df;--shadow:0 9px 25px #1d493214}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e6eae4;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--green);font-size:15px}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c49a56;outline-offset:2px}a{color:#245e49}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;background:var(--cream);padding:16px 15px 102px}
+.hero{background:linear-gradient(135deg,#173f35 5%,#245d4a 100%);color:var(--cream);padding:21px;border-radius:25px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:'☾';position:absolute;font-size:154px;left:-18px;top:-45px;color:#d1ae761c;pointer-events:none}.hero h1{font-size:29px;margin:8px 0 2px}.hero p{color:#e2d5b3;margin:0 0 12px}.hero .row{position:relative;z-index:1}.eyebrow{font-size:12px;color:#ddc698}.eyebrow.dark{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.wrap{flex-wrap:wrap}.gap{display:grid;gap:11px}.stack{display:grid;gap:5px}
+.pill,.tag{display:inline-flex;border-radius:50px;padding:6px 11px;font-size:12px;align-items:center;gap:4px}.pill{background:#ffffff1b;color:#f6eacf}.tag{background:#ebf0e7;color:#234a3b}.tag.gold{background:#f8ecda;color:#805b2e}.tag.warn{background:#fff3dd;color:#775321}
+.card{margin-top:15px;background:white;border-radius:19px;padding:17px;box-shadow:var(--shadow)}.card.dark{background:var(--green2);color:white}.card.dark p,.card.dark small{color:#e2e7e0}.card h2{font-size:20px;margin:0 0 9px}.card h3{font-size:16px;margin:0 0 8px}
+.caption{font-size:12px;color:var(--muted);line-height:1.7}.muted{color:var(--muted)}.lead{font-size:16px;line-height:1.7}.info{background:#edf2e9;padding:12px;border-radius:12px;font-size:13px;line-height:1.8;color:#2f5948}.caution{background:#fff2d8;padding:12px;border-radius:12px;font-size:13px;line-height:1.8;color:#785521}
+.btn{background:var(--green);color:white;border:0;padding:11px 14px;border-radius:12px;font-weight:600;min-height:42px}.btn.alt{background:#ecf0e9;color:var(--green)}.btn.gold{background:var(--gold);color:#193b31}.btn.ghost{background:transparent;color:var(--green);border:1px solid #bdcdbf}.btn:disabled{opacity:.55;cursor:not-allowed}
+button.heart{font-size:23px;border:0;background:transparent;color:#a97945;padding:5px 10px;min-width:40px}.field{width:100%;min-height:44px;border:1px solid #c8d5c8;border-radius:11px;padding:10px 12px;background:#fff;color:#183b31}.fieldgroup{margin:8px 0}.fieldgroup label{display:block;margin:0 0 6px;font-size:13px;font-weight:700}
+.line{padding:12px 0;border-bottom:1px solid var(--border)}.line:last-child{border:0}.line b{font-size:15px}.line p{margin:3px 0}.small{font-size:13px}.big{font-size:31px;font-weight:800;line-height:1.5}.goldtxt{color:#dfbf81}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{border-radius:13px;padding:13px;background:#edf3eb}.metric strong{display:block;font-size:22px}
+.tab{display:none}.tab.active{display:block}.nav{z-index:12;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #dbe4da;background:#fff;padding:5px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #152f2415}.nav button{border:0;background:transparent;color:#597265;padding:7px 1px;border-radius:11px;font-size:10.5px;min-height:52px}.nav button b{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:var(--green);background:#e5eee5;font-weight:800}
+.sectiontitle{margin:19px 5px 3px;font-size:22px}.bar{height:10px;background:#e6e9e2;border-radius:20px;overflow:hidden}.bar>div{background:linear-gradient(90deg,#2c8263,#c49a56);height:100%;width:42.857%}.checks{display:grid;gap:12px}.checks label{background:#eff3ed;display:flex;gap:12px;align-items:center;padding:13px;border-radius:12px;font-weight:600}.checks input{width:20px;height:20px;accent-color:var(--green)}
+.credit{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 0}.monthline{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.monthline .tag{font-size:12px}
+.empty{padding:18px;text-align:center;color:#687e70;background:#f4f6f1;border-radius:14px}.link{font-size:13px;word-break:break-word}
+.mini-calendar{border:1px solid #e2e8dc;border-radius:16px;padding:12px;background:#fbfcf8}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-day{font-size:12px;min-height:42px;border-radius:9px;border:1px solid #e5e9e0;background:white;color:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0}.cal-day.out{color:#aab6aa;background:#f6f7f2}.cal-day.is-today{box-shadow:inset 0 0 0 2px #7b9e87}.cal-day.selected{background:var(--green);color:white;border-color:var(--green)}.cal-day .dot{width:5px;height:5px;background:#c49a56;border-radius:100%}.weekday{text-align:center;font-size:11px;color:var(--muted);padding:7px 0}
+@media(max-width:360px){.app{padding-left:10px;padding-right:10px}.hero{padding:17px}.hero h1{font-size:26px}.nav button{font-size:10px}}
+
+.weather-card{background:linear-gradient(145deg,#fff,#f0f6ed);border:1px solid #d9e4d9}
+.weather-title{display:flex;align-items:center;gap:9px}.weather-title h2{margin:0}
+.weather-main{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.weather-temp{font-weight:800;font-size:43px;line-height:1.15;letter-spacing:-1px;color:var(--green)}
+.weather-icon{font-size:35px;line-height:1}
+.weather-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.weather-tile{padding:11px 8px;border-radius:13px;background:#edf3ed;text-align:center}
+.weather-tile strong{display:block;margin:5px 0 1px;font-size:15px;color:#204e3b}
+.weather-tile span{font-size:11px;color:#5e7166}
+.weather-status{font-size:12px;color:#536a5d;line-height:1.65}
+.weather-warning{background:#fff1d9;color:#794e18;border-right:4px solid #d8a954;border-radius:10px;padding:10px 13px;line-height:1.65;font-size:13px}
+.weather-warning.safe{background:#e8f4eb;color:#1f6643;border-right-color:#3b9162}
+.weather-warning.offline{background:#f5eee7;color:#80553d;border-right-color:#bd9270}
+.weather-sourcelink{font-size:12px;color:#4e6c58}
+.outlook-row{display:grid;grid-auto-columns:minmax(92px,1fr);grid-auto-flow:column;gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;padding:5px 0 8px}
+.outlook-cell{scroll-snap-align:start;text-align:center;border:1px solid #e1eadd;border-radius:12px;background:#f5f8f2;padding:10px 6px;min-width:90px}
+.outlook-cell .hour{font-size:12px;color:#526d5b}.outlook-cell .temp{font-size:19px;font-weight:800;display:block;padding:4px 0;color:#163f35}.outlook-cell .rain{font-size:11px;color:#647966}
+.weather-advice{background:#f5f7ee;border:1px solid #e1e8db;padding:12px;border-radius:13px;font-size:13px;line-height:1.8;color:#264f3c}
+.weather-advice.warn{background:#fff3df;color:#7a4e1a;border-color:#f2d6a5}
+.weather-clock{font-size:25px;font-weight:800;letter-spacing:.2px;color:#173f35;font-variant-numeric:tabular-nums}
+@media(max-width:360px){.weather-temp{font-size:35px}.weather-tiles{gap:5px}.weather-tile{padding:8px 3px}}
+
+.weekly-outlook{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.day-tile{border:1px solid #dce6d8;background:#f7f9f3;border-radius:13px;padding:11px;display:grid;gap:5px}
+.day-tile .when{font-size:12px;font-weight:700;color:#22543c}
+.day-tile .weather{font-size:13px;color:#465e50}
+.day-tile .range{font-size:17px;font-weight:800;color:#173f35;font-variant-numeric:tabular-nums}
+.day-tile .rain{font-size:12px;color:#597360}
+.stale-data{border-right:4px solid #c49a56;background:#fff3e0;color:#795021;padding:10px 12px;border-radius:11px;font-size:13px;line-height:1.75}
+@media(max-width:350px){.weekly-outlook{grid-template-columns:1fr}}
+
+.proverb-card{background:linear-gradient(130deg,#fffefa,#f5f0e5);border:1px solid #e8dfcf;border-radius:16px;padding:15px;margin:10px 0;display:grid;gap:9px}.proverb-quote{font-size:18px;font-weight:800;color:#173f35;line-height:1.9}.proverb-meaning{font-size:13px;color:#526959;line-height:1.8}.proverb-sources{color:#6d806b;font-size:12px}.proverb-actions{display:flex;gap:7px;justify-content:flex-start;align-items:center}.proverb-actions .btn{min-height:36px;padding:7px 11px;font-size:12px}.proverb-mini{border-right:3px solid var(--gold);padding:8px 12px;margin:8px 0;background:#f8f4ea;border-radius:10px;line-height:1.8}.proverb-mini button{display:block;margin-top:5px}.proverb-stats{font-size:12px;color:#5e7565}
+
+/* الإصدار 0.10 — المثل اليومي بخطوات عرض تدريجية */
+.hero .daily-proverb{position:relative;z-index:2;margin:11px 0 15px;padding:15px 15px 13px;background:#fffdf6;color:#173f35;border:1px solid #d4b77c;border-radius:18px;box-shadow:0 5px 15px #0d271e29}
+.daily-proverb-title{font-weight:800;color:#173f35;font-size:14px}.daily-proverb-meta{font-size:12px;color:#85653b}
+.hero .daily-proverb-quote{margin:10px 0 5px;color:#173f35;font-size:clamp(18px,5vw,22px);font-weight:800;line-height:1.95}
+.daily-proverb-info{font-size:12px;color:#526959;line-height:1.7}
+.daily-proverb-browse{display:inline-flex;margin-top:12px;border:0;background:none;color:#285848;text-decoration:underline;text-underline-offset:3px;font-weight:750;font-size:13px;padding:5px 0}
+.proverb-expand{margin-top:8px;border-radius:12px;background:#edf2e9;padding:8px 10px;color:#285848;font-size:13px;line-height:1.8}
+.proverb-expand>summary{cursor:pointer;font-weight:750;list-style-position:inside}
+.proverb-expand[open]>summary{margin-bottom:6px}.proverb-expand .proverb-meaning{margin:4px 0 9px}
+.proverb-source-gate{margin:8px 0 0;background:#fffaf0;border:1px solid #eadbc2;border-radius:9px;padding:8px 10px;color:#6e5836;font-size:12px}
+.proverb-source-gate>summary{cursor:pointer;font-weight:700}.proverb-source-gate[open]>summary{margin-bottom:7px}
+.proverb-source-gate a{display:inline-block;margin-top:5px;overflow-wrap:anywhere;color:#245e49;text-decoration:underline}
+.daily-proverb .proverb-expand{background:#e8efe5}.daily-proverb .proverb-source-gate{background:#fffefa}
+
+.pwa-compact{background:#eaf0e7;color:#244737;border:1px solid #cedccd;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.8}
+.pwa-compact.offline{background:#fff2d8;color:#785521;border-color:#f0d49f}
+.pwa-steps{margin:0;padding-inline-start:20px;line-height:2}
+.pwa-status{padding:10px 12px;background:#eaf0e7;color:#254739;border-radius:12px;font-size:13px;line-height:1.8}
+.pwa-status.offline{background:#fff2d8;color:#785521}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <div class="row"><span class="eyebrow">⭐ تقويم الأنواء والزراعة</span><span class="pill">تجريبي 0.11</span></div>
+  <h1>☾ أنواء العرب</h1><p>من النجوم إلى الأرض 🌱</p>
+  <aside class="daily-proverb" id="dailyProverbCard" aria-label="المثل الشعبي اليومي">
+    <div class="row wrap"><span class="daily-proverb-title">📜 مثل اليوم</span><span class="daily-proverb-meta" id="dailyProverbRegion">يُحدّث حسب مدينة المستخدم</span></div>
+    <blockquote id="homeProverb" class="daily-proverb-quote" aria-live="polite">يجري اختيار مثل اليوم…</blockquote>
+    <div id="dailyProverbInfo" class="daily-proverb-info"></div>
+    <button type="button" class="daily-proverb-browse" onclick="showTab('proverbs')">تصفح موسوعة الأمثال ←</button>
+  </aside>
+  <div class="row"><span class="pill">الخليج وبلاد الشام</span><span class="eyebrow">تصميم: سليمان اليونس</span></div>
+</header>
+<section id="home" class="tab active">
+<div id="pwaConnectivity" role="status" aria-live="polite" class="pwa-compact">🌿 تجهيز حالة الاتصال والتثبيت…</div>
+  <div class="card gap weather-card" aria-label="الوقت والطقس الحالي حسب المدينة">
+    <div class="row wrap"><div class="weather-title"><span style="font-size:23px">🌦️</span><h2>الوقت والطقس الآن</h2></div><span class="tag gold">بيانات نموذج طقس عند توفر الإنترنت</span></div>
+    <div class="fieldgroup"><label for="cityWeather">مدينة الطقس والتوقيت</label><select id="cityWeather" class="field" onchange="changeCity(this.value)"></select></div>
+    <div class="row wrap"><div class="stack"><span class="caption" id="weatherCity">المدينة المختارة: —</span><time id="cityClock" class="weather-clock">--:--</time><span class="caption" id="cityDate">الوقت المحلي للمدينة</span></div><button class="btn alt" id="refreshWeather" onclick="fetchWeather(true)">↻ تحديث الطقس</button></div>
+    <div id="weatherBox" role="status" aria-live="polite"><div class="info">يجري جلب الطقس الفعلي من Open-Meteo…</div></div>
+    <div class="gap" style="gap:5px"><h3 style="margin:5px 0 0">🕒 الساعات القادمة — توقعات نموذجية</h3><div class="outlook-row" id="hourlyOutlook" aria-label="حرارة واحتمال المطر للساعات القادمة"><div class="info">تظهر التوقعات عند الاتصال.</div></div></div>
+    <div class="gap" style="gap:5px"><h3 style="margin:5px 0 0">🗓️ طقس الأيام السبعة القادمة</h3><div class="weekly-outlook" id="weeklyOutlook" aria-label="توقعات أسبوع كامل"><div class="info">تظهر التوقعات عند الاتصال.</div></div></div>
+    <div id="frostStatus" class="weather-warning offline">تقييم خطر الصقيع يحتاج إلى بيانات طقس حديثة.</div>
+    <div id="cropAdvice" class="weather-advice">احفظ محاصيلك من دليل الزراعة لعرض إرشاد عام عند توقع الصقيع.</div>
+    <div class="weather-status" id="weatherUpdated">وقت التحديث: لم يُجلب بعد</div>
+    <div class="caption">يعرض الطقس الحالي والتوقعات من نموذج أرصاد، وليس قياساً مباشراً من مزرعتك. توقع الصقيع إرشادي؛ قد تختلف حرارة سطح النباتات عن حرارة الهواء.</div>
+    <a class="weather-sourcelink" href="https://open-meteo.com/" target="_blank" rel="noopener">بيانات الطقس: Open-Meteo (CC BY 4.0) ↗</a>
+  </div>
+
+  <div class="card gap">
+    <div class="row"><h2 style="margin:0">📅 يومك وموسمك</h2><button class="btn alt" onclick="setToday()">اليوم</button></div>
+    <div class="fieldgroup"><label for="dateHome">اختر أي يوم</label><input class="field" type="date" id="dateHome" min="2025-01-01" max="2035-12-31" onchange="setDate(this.value)"></div>
+    <div class="row"><button class="btn alt" onclick="moveDay(-1)">◀ اليوم السابق</button><button class="btn alt" onclick="moveDay(1)">اليوم التالي ▶</button></div>
+    <div class="grid2"><div class="metric"><span class="caption">المنزلة بالتقويم المرجعي</span><strong id="nowStation">—</strong></div><div class="metric"><span class="caption">الموسم</span><strong id="nowSeason">—</strong></div></div>
+    <div class="info" id="nextSeason">—</div>
+    <div class="caption">هذا تقويم شعبي خليجي/نجدي مرجعي، وليس رصداً لموضع القمر الفلكي. لم يُعتمد بعد تقويم مماثل خاص بكل مدينة في بلاد الشام.</div>
+    <div class="mini-calendar" aria-label="تقويم الشهر المرجعي">
+      <div class="row" style="margin-bottom:8px"><button class="btn alt" onclick="moveMonth(-1)">❮ السابق</button><b id="calendarTitle"></b><button class="btn alt" onclick="moveMonth(1)">التالي ❯</button></div>
+      <div class="days" id="monthGrid"></div>
+      <div class="caption" style="margin-top:8px">● النقطة الذهبية تعني بداية منزلة شعبية مرجعية في ذلك اليوم، وليست حدثاً فلكياً مرصوداً.</div>
+    </div>
+    <div class="row wrap"><button class="btn" onclick="showTab('mansions')">استكشف المنازل الـ28</button><button class="btn ghost" onclick="shareDay()">مشاركة بطاقة اليوم ↗</button></div>
+  </div>
+  <div class="card gap">
+    <div class="row"><h2 style="margin:0">🌱 ماذا أزرع في شهر التاريخ المحدد؟</h2></div>
+    <div class="fieldgroup"><label for="cityHome">اختر المدينة</label><select id="cityHome" class="field" onchange="changeCity(this.value)"></select></div>
+    <div id="sowNow" class="gap"></div><button class="btn alt" onclick="showTab('crops')">الدليل الزراعي الكامل</button>
+  </div>
+  <div class="card gap"><div class="row wrap"><h2 style="margin:0">📲 أضف التطبيق إلى شاشة جوالك</h2><button class="btn alt" type="button" onclick="showTab('about')">طريقة التثبيت</button></div><p class="caption" style="margin:0">بعد رفع حزمة التطبيق كاملة على رابط HTTPS، يمكنك إضافته من Safari إلى الشاشة الرئيسية. تقرأ الأنواء والأمثال دون اتصال بعد الزيارة الأولى، أما الطقس فيحتاج الإنترنت.</p></div>
+  <div class="card"><h2>📊 إنجاز المشروع</h2><div class="row"><b>3 مراحل مكتملة من 7</b><b>43%</b></div><div class="bar" aria-label="43% من مراحل المشروع"><div></div></div><p class="caption">قاعدة البيانات والتحقق من المواعيد (المرحلة 4) قيد الإنجاز. نسبة المراحل ليست قياساً لساعات البرمجة.</p></div>
+</section>
+<section id="mansions" class="tab">
+  <h2 class="sectiontitle">🌙 منازل القمر الـ28</h2>
+  <div class="card gap">
+    <div class="info">التواريخ المعروضة من تقويم شعبي مرجعي دوري. منازل القمر الفلكية الحقيقية ومواسم مناطق الشام لا يُفترض أنها مطابقة له.</div>
+    <input id="stationSearch" class="field" placeholder="ابحث: سعد السعود، الإكليل..." oninput="renderMansions()">
+    <div id="stationList"></div>
+  </div>
+</section>
+<section id="crops" class="tab">
+  <h2 class="sectiontitle">🌿 المواعيد الزراعية</h2>
+  <div class="card gap">
+    <div class="fieldgroup"><label for="city">المدينة</label><select id="city" class="field" onchange="changeCity(this.value)"></select></div>
+    <div class="fieldgroup"><label for="category">الفئة</label><select id="category" class="field" onchange="renderCrops()"><option value="all">جميع المحاصيل</option><option value="الخضراوات">الخضراوات</option><option value="الحبوب">الحبوب</option><option value="البقوليات">البقوليات</option><option value="الأشجار">الأشجار المثمرة</option><option value="الأعشاب">الأعشاب</option></select></div>
+    <input id="cropSearch" class="field" placeholder="بحث عن محصول..." oninput="renderCrops()">
+    <div class="caution" id="cropNotice"></div>
+    <div id="cropList"></div>
+  </div>
+</section>
+<section id="proverbs" class="tab">
+  <h2 class="sectiontitle">📜 أمثال العرب ومواسمهم</h2>
+  <div class="card gap">
+    <div class="info">مجموعة أولية من أقوال تراثية منشورة في مصادر مسماة، مع اختلاف الصياغة من بلد إلى آخر. لا تعني نسبة المثل إلى «الشام» أنه يقال في كل بلاد الشام، ولا تعني «الخليج» أنه شائع في كل بلد خليجي. هذه أمثال تراثية لا تُستخدم كتوقعات جوية أو توصيات زراعية علمية.</div>
+    <div class="row wrap"><span class="tag gold">المواسم والنجوم والزراعة</span><span class="tag" id="proverbCount">130 مثلاً</span></div>
+    <div class="fieldgroup"><label for="proverbRegion">المنطقة</label><select id="proverbRegion" class="field" onchange="renderProverbs()"><option value="all">الخليج والشام معاً</option><option value="الخليج">الخليج والجزيرة العربية</option><option value="الشام">بلاد الشام</option></select></div>
+    <div class="fieldgroup"><label for="proverbSeason">المنزلة أو الشهر أو الموسم</label><select id="proverbSeason" class="field" onchange="renderProverbs()"><option value="all">جميع المواسم</option></select></div>
+    <div class="fieldgroup"><label for="proverbTheme">الموضوع</label><select id="proverbTheme" class="field" onchange="renderProverbs()"><option value="all">جميع المواضيع</option><option value="منازل">الأنواء والنجوم</option><option value="برد">البرد</option><option value="مطر">الأمطار</option><option value="زراعة">الزراعة</option><option value="حر">الحر</option></select></div>
+    <input id="proverbSearch" class="field" placeholder="ابحث عن مثل أو نجم أو شهر..." oninput="renderProverbs()" aria-label="البحث في الأمثال">
+    <div id="proverbList" aria-live="polite"></div>
+    <p class="caption">يمكن إظهار مصدر كل قول عند الحاجة للتحقق، لكن نسبته الدقيقة إلى البلد واللهجة تحتاج تدقيقاً إضافياً. الصيغ القريبة لم تُحتسب أمثالاً منفصلة إلا إذا اختلف معناها أو مضمونه. الأمثال إرث شعبي وليست نشرة أرصاد ولا توصية علمية للزراعة.</p>
+  </div>
+</section>
+<section id="saved" class="tab">
+  <h2 class="sectiontitle">♡ محاصيلي ومفضلاتي</h2>
+  <div class="card gap"><p class="muted small" style="margin:0">احفظ المحاصيل والمنازل من القلوب في القوائم. تُحفظ الاختيارات على هذا الجهاز إذا سمح المتصفح.</p><div id="savedList"></div><button class="btn alt" onclick="exportData()">تصدير نسخة احتياطية JSON</button>
+    <button class="btn ghost" onclick="document.getElementById('backupInput').click()">استعادة نسخة احتياطية JSON</button>
+    <input id="backupInput" type="file" accept=".json,application/json" style="display:none" onchange="importData(this.files[0])">
+    <p class="caption" id="backupStatus" role="status"></p></div>
+</section>
+<section id="alerts" class="tab">
+  <h2 class="sectiontitle">🔔 مركز التنبيهات</h2>
+  <div class="card gap">
+    <div class="checks"><label><input id="aPlant" type="checkbox" onchange="saveAlertSettings()"> 🌱 مواعيد الزراعة</label><label><input id="aFrost" type="checkbox" onchange="saveAlertSettings()"> ❄️ الصقيع والبرد</label><label><input id="aSeason" type="checkbox" onchange="saveAlertSettings()"> 🌙 دخول الأنواء والمواسم</label></div>
+    <div class="fieldgroup"><label for="coldThreshold">درجة بدء متابعة البرد (درجة مئوية لحرارة الهواء)</label><select class="field" id="coldThreshold" onchange="saveColdThreshold()"><option value="1">1°م</option><option value="2">2°م — الافتراضي</option><option value="3">3°م</option><option value="4">4°م</option><option value="5">5°م</option><option value="6">6°م</option></select><p class="caption">هذه عتبة متابعة عامة قابلة للتعديل، وليست درجة ضرر مؤكدة لكل محصول. عند 0°م أو أقل يظهر تحذير صقيع بغض النظر عن هذه الإعدادات.</p></div>
+    <div class="info" id="alertMessage"></div>
+    <button class="btn gold" onclick="exportCalendar()">📅 إضافة مواعيد الأنواء إلى تقويم الهاتف (ICS)</button>
+    <p class="caption">ينشئ هذا الزر ملف تقويم يحوي مواعيد دخول المنازل المرجعية للـ12 شهراً القادمة، مع تذكير قبل الموعد بيوم. الإضافة للتقويم تتم من الهاتف بعد فتح الملف، وليست إشعارات دفع من التطبيق.</p>
+    <h3>الطقس والصقيع حسب المدينة</h3><div id="alertWeather" class="info">بانتظار تحديث بيانات الطقس…</div>
+    <div id="alertCropWeather" class="weather-advice">أضف محاصيل إلى المفضلة لعرض سياق زراعي مع التوقعات.</div>
+    <h3>التنبيهات داخل التطبيق</h3><div id="alertList"></div>
+    <div class="caution">يتصل هذا الإصدار بمصدر توقعات طقس عند توفر الإنترنت، ويعرض مؤشرات الصقيع داخل الصفحة فقط. لا يُرسل إشعارات دفع عند إغلاق التطبيق، ولا يُعدّ تنبيهاً رسمياً من الأرصاد أو بديلاً عن أجهزة قياس المزرعة.</div>
+  </div>
+</section>
+<section id="about" class="tab">
+  <h2 class="sectiontitle">عن التطبيق والمصادر</h2>
+  <div class="card gap"><h2>أنواء العرب</h2><p class="lead">تطبيق يجمع تقويم الأنواء الشعبي ومواعيد الزراعة في الخليج وبلاد الشام، مع الفصل بين الموروث الشعبي والبيانات الزراعية العلمية.</p><div class="info"><strong>تصميم وإشراف: سليمان اليونس</strong><br>© 2026 — نسخة تجريبية 0.11</div>
+    <h3>📲 التثبيت على الآيفون</h3>
+    <div class="info">بعد نشر هذه النسخة على عنوان ويب آمن (HTTPS)، افتح الرابط في Safari ثم اختر «مشاركة» ← «إضافة إلى الشاشة الرئيسية» ← «فتح كتطبيق». لا يمكن تثبيت نسخة PWA مباشرة من ملف HTML منفرد.</div>
+    <div id="pwaInstallStatus" role="status" aria-live="polite" class="pwa-status">جارٍ التحقق من حالة تشغيل التطبيق…</div>
+    <button class="btn" type="button" id="pwaInstallButton" hidden onclick="installPWA()">تثبيت التطبيق على هذا الجهاز</button>
+    <p class="caption">الموسوعة والتقويم وبيانات المحاصيل المخزّنة داخل الملف متاحة دون اتصال بعد فتح التطبيق لأول مرة. الطقس المباشر والمصادر الخارجية لا تعمل دون إنترنت. قد تختفي بيانات المفضلة إذا مُسحت بيانات الموقع من الجهاز.</p>
+    <h3>مصادر البيانات الموجودة حالياً</h3>
+    <div class="line"><b>الأنواء:</b><p class="small">جدول المنازل الشعبي المرجعي كما يورده موقع مزولة. جرى توحيد تواريخ بداية المنازل لكل سنة ميلادية للعرض التجريبي.</p><a class="link" href="https://mazwlah.com/mansions" target="_blank" rel="noopener">mazwlah.com/mansions</a></div>
+    <div class="line"><b>المحاصيل في السعودية:</b><p class="small">دليل مواعيد زراعة الخضراوات وموعد القمح من وزارة البيئة والمياه والزراعة. المواعيد عامة؛ ليست توصية نهائية لكل مدينة.</p><a class="link" href="https://www.mewa.gov.sa/ar/InformationCenter/AwarenessCenter/AgricultureCalendar/Documents/agire3.pdf" target="_blank" rel="noopener">وزارة البيئة والمياه والزراعة</a></div>
+    <div class="line"><b>المحاصيل في سوريا:</b><p class="small">تقويم المحاصيل من منظمة الأغذية والزراعة FAO — مصدر إرشادي عام وليس توصية حقلية خاصة بمدينة حلب أو دمشق.</p><a class="link" href="https://www.fao.org/fileadmin/user_upload/emergencies/docs/1_Syria%20crisis%20crop%20calendar.pdf" target="_blank" rel="noopener">FAO — Syria crop calendar</a></div>
+    <div class="line"><b>الطقس والوقت في الإصدارات السابقة:</b><p class="small">الوقت المحلي لكل مدينة، وبيانات الطقس الآنية المتوقعة وتوقعات الساعات القادمة (درجة الحرارة والرطوبة والرياح واحتمال الهطول)، ومؤشر صقيع مبدئي خلال 48 ساعة. تحتاج الصفحة إلى الإنترنت لجلب الطقس.</p><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo — واجهة التنبؤات / إسناد CC BY 4.0</a></div>
+    <div class="line"><b>الخصائص الجديدة في 0.7:</b><p class="small">توقعات سبعة أيام من Open-Meteo، وتعديل عتبة متابعة البرد، وعرض آخر قراءة محفوظة بوضوح عند انقطاع الشبكة بوصفها غير حية. لا يُستخدم الطقس القديم لإصدار تقييم صقيع جديد.</p></div>
+    <div class="line"><b>الأمثال الشعبية:</b><p class="small">130 مثلاً شعبياً أولياً من تراث الجزيرة العربية والخليج وبلاد الشام مع شرح مبسط، وتصنيف حسب المنطقة والموسم، ومصادر مباشرة لكل مثل. تختلف الصياغة حسب اللهجة، ولا تُستعمل الأمثال للتنبؤ بالطقس.</p><p class="caption">مصادرها: مؤسسة الكويت للتقدم العلمي، جريدة الرياض، الجزيرة، توثيق التراث الأردني، موقع جبلة، توثيق أمثال سوريا، صحيفة عمون، عنب بلدي، ودراسة لبنانية عن أمثال الشهور. كل قول يضم مصدره المباشر.</p></div>
+    <div class="line"><b>الخصائص الإضافية في 0.4:</b><p class="small">عرض شهري للتقويم، والتنقل يوماً بيوم، وتصدير تقويم ICS للمواسم، ومشاركة بطاقة اليوم، واستعادة النسخة الاحتياطية.</p></div>
+    <div class="caution">خطر الصقيع يعتمد على حرارة الهواء المتوقعة عند ارتفاع مترين؛ التربة والوديان والنباتات قد تكون أبرد. ليست هذه خدمة إنذار رسمية أو تشخيصاً زراعياً. البيانات ما زالت تجريبية وجزئية. لم تُعتمد مواسم محلية لبقية دول الخليج والشام، ولم تُضف بيانات التسميد والري أو تشخيص النباتات بالصور.</div>
+  </div>
+</section>
+<div class="credit"> <button class="btn alt" type="button" onclick="showTab('about')">حول التطبيق والتثبيت والمصادر</button><br><br>أنواء العرب • تصميم وإشراف: سليمان اليونس<br>النسخة التجريبية 0.11 — عند تثبيت حزمة PWA تعمل البيانات الثابتة دون اتصال بعد فتحها أول مرة؛ ويتطلب الطقس الحي الإنترنت</div>
+</div>
+<nav class="nav" aria-label="التنقل الرئيسي">
+ <button class="active" data-tab="home" onclick="showTab('home')"><b>⌂</b>الرئيسية</button>
+ <button data-tab="mansions" onclick="showTab('mansions')"><b>☾</b>الأنواء</button>
+ <button data-tab="crops" onclick="showTab('crops')"><b>🌱</b>الزراعة</button>
+ <button data-tab="proverbs" onclick="showTab('proverbs')"><b>📜</b>الأمثال</button>
+ <button data-tab="saved" onclick="showTab('saved')"><b>♡</b>مفضلاتي</button>
+ <button data-tab="alerts" onclick="showTab('alerts')"><b>🔔</b>تنبيهات</button>
+</nav>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const NAMES=['الشرطان','البطين','الثريا','الدبران','الهقعة','الهنعة','الذراع','النثرة','الطرف','الجبهة','الزبرة','الصرفة','العواء','السماك','الغفر','الزبانا','الإكليل','القلب','الشولة','النعائم','البلدة','سعد الذابح','سعد بلع','سعد السعود','سعد الأخبية','الفرغ المقدم','الفرغ المؤخر','الرشاء'];
+// month/day dates of traditional Najdi 2026 reference; Jan-Apr are in the following calendar year.
+const DATES=['05-12','05-25','06-07','06-20','07-03','07-16','07-29','08-11','08-24','09-06','09-20','10-03','10-16','10-29','11-11','11-24','12-07','12-20','01-02','01-15','01-28','02-10','02-23','03-08','03-21','04-03','04-16','04-29'];
+const CITIES=[['الرياض','sa'],['جدة','sa'],['الدمام','sa'],['الكويت','other'],['الدوحة','other'],['دبي','other'],['مسقط','other'],['المنامة','other'],['حلب','sy'],['دمشق','sy'],['حمص','sy'],['عمّان','other'],['بيروت','other'],['القدس','other']];
+// City-centre coordinates (approximate): no precise device location requested or collected.
+const WEATHER_CITIES={
+ 'الرياض':[24.7136,46.6753,'Asia/Riyadh'],
+ 'جدة':[21.5433,39.1728,'Asia/Riyadh'],
+ 'الدمام':[26.4207,50.0888,'Asia/Riyadh'],
+ 'الكويت':[29.3759,47.9774,'Asia/Kuwait'],
+ 'الدوحة':[25.2854,51.5310,'Asia/Qatar'],
+ 'دبي':[25.2048,55.2708,'Asia/Dubai'],
+ 'مسقط':[23.5880,58.3829,'Asia/Muscat'],
+ 'المنامة':[26.2235,50.5876,'Asia/Bahrain'],
+ 'حلب':[36.2021,37.1343,'Asia/Damascus'],
+ 'دمشق':[33.5138,36.2765,'Asia/Damascus'],
+ 'حمص':[34.7298,36.7137,'Asia/Damascus'],
+ 'عمّان':[31.9539,35.9106,'Asia/Amman'],
+ 'بيروت':[33.8938,35.5018,'Asia/Beirut'],
+ 'القدس':[31.7683,35.2137,'Asia/Hebron']
+};
+
+const crop=(name,cat,sa=[],sy=[],syHarvest=[],saHarvest=[])=>({name,cat,sa,sy,syHarvest,saHarvest,key:'crop:'+name});
+// Multiple windows are sets of month numbers. Saudi dates: MEWA agricultural calendar. Syria dates: FAO crop calendar.
+const CROPS=[
+ crop('طماطم','الخضراوات',[9,10,11,2],[3,4],[6,7,8,9,10]),crop('خيار','الخضراوات',[2,3,4,5],[2,3,4],[6,7]),crop('فلفل','الخضراوات',[9,10,11,2]),crop('باذنجان','الخضراوات',[9,10,11,2],[3,4],[6,7,8]),crop('بصل','الخضراوات',[8,9],[10,11],[6,7,8]),crop('خس','الخضراوات',[9,10,11],[9,10],[2,3,4]),crop('جرجير','الخضراوات',[8,9,10,11,12,1,2]),crop('سبانخ','الخضراوات',[8,9]),crop('ثوم','الخضراوات',[9,10],[9,10],[5,6,7]),crop('كوسا','الخضراوات',[3,8],[3,4],[6,7,8]),crop('بامية','الخضراوات',[2,3,4,7,8],[2,3,4],[7,8,9]),crop('ملوخية','الخضراوات',[3,4],[4,5],[8,9,10]),crop('فجل','الخضراوات',[2,3,4]),crop('كرنب','الخضراوات',[9,10,11]),crop('سلق','الخضراوات',[9,10,11]),crop('بنجر','الخضراوات',[9,10,11,12,1,2]),crop('قرع','الخضراوات',[3,4]),crop('فاصوليا','البقوليات',[2,3]),crop('فول','البقوليات',[10,11]),crop('بازلاء','البقوليات',[10,11],[11,12],[2,3,4,5]),crop('حمص','البقوليات',[1,2,3,4,5],[1,2,3],[5,6]),crop('عدس','البقوليات',[],[1,2],[5,6]),crop('لوبيا','البقوليات',[3,4]),
+ crop('قمح','الحبوب',[11,12],[10,11],[6,7]),crop('شعير','الحبوب',[],[9,10,11],[5,6]),crop('سمسم','الحبوب',[],[6,7],[11]),crop('ذرة','الحبوب'),
+ crop('زيتون','الأشجار',[],[],[10,11,12]),crop('عنب','الأشجار',[],[],[8,9]),crop('تفاح','الأشجار',[],[],[7,8,9,10]),crop('مشمش','الأشجار',[],[],[6,7]),crop('نخيل','الأشجار'),crop('حمضيات','الأشجار'),crop('تين','الأشجار'),crop('فستق حلبي','الأشجار',[],[],[8,9,10]),
+ crop('نعناع','الأعشاب'),crop('زعتر','الأعشاب'),crop('ريحان','الأعشاب'),crop('بقدونس','الأعشاب',[8,9,10,11,12,1,2]),crop('كزبرة','الأعشاب',[],[1,2],[5,6]),crop('كمون','الأعشاب',[],[1,2],[5,6])
+];
+const PROVERBS=[{"id":"p01","text":"إذا طلع الإكليل هاجت الفحول وشمرت الذيول وتخوفت السيول","region":"الخليج","station":"الإكليل","theme":"منازل","meaning":"يربط هذا القول الشعبي ظهور الإكليل باشتداد مظاهر الشتاء واحتمال السيول.","source":"عاجل / دارة الملك عبدالعزيز","url":"https://ajel.sa/local/zcvqrt"},{"id":"p02","text":"إذا طلع القلب امتنع العذب وصار أهل البوادي في كرب","region":"الخليج","station":"القلب","theme":"منازل","meaning":"وصف تراثي لخشونة برد مرحلة القلب وصعوبة الأحوال على البادية.","source":"جريدة الرياض — شيبان الأرصاد","url":"https://www.alriyadh.com/914375"},{"id":"p03","text":"إذا طلعت الشولة طال الليل طوله","region":"الخليج","station":"الشولة","theme":"منازل","meaning":"تعبير عن طول ليالي الشتاء خلال هذه المنزلة.","source":"جريدة الرياض — شيبان الأرصاد","url":"https://www.alriyadh.com/914375"},{"id":"p04","text":"قران تاسع برد لاسع","region":"الخليج","station":"المربعانية","theme":"برد","meaning":"قول شعبي يستحضر شدة البرد عند قران مخصوص وفق حساب الموروث.","source":"جريدة الرياض — قران تاسع","url":"https://www.alriyadh.com/581450"},{"id":"p05","text":"المربعانية يا بتربّع يا بتقبّع","region":"الخليج","station":"المربعانية","theme":"برد","meaning":"يصف تقلّب أحوال المربعانية وما قد يصاحبها من شدة البرد.","source":"جريدة الرياض — المربعانية","url":"https://www.alriyadh.com/890493"},{"id":"p06","text":"إذا وقع النسر دخلت المربعانية وإذا طار النسر خرجت المربعانية","region":"الخليج","station":"المربعانية","theme":"منازل","meaning":"من أساليب ربط دخول المربعانية وخروجها بعلامات النجوم لدى أهل البادية.","source":"المسالك — الإكليل","url":"https://www.almasalik.com/locationPassage.do?languageId=ar&locationId=30200&passageId=13365"},{"id":"p07","text":"إذا طلع سهيل لا تأمن السيل","region":"الخليج","station":"سهيل","theme":"مطر","meaning":"تذكير شعبي باحتمال الأمطار والسيول خلال التحول الموسمي.","source":"تقويم المزارعين والوسم","url":"https://ummalquracalendar.org/arabic/%D8%AA%D9%82%D9%88%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D8%B1%D8%B9%D9%8A%D9%86/"},{"id":"p08","text":"سعد ذبح لا باب انفتح ولا كلب نبح","region":"الشام","station":"سعد الذابح","theme":"برد","meaning":"مبالغة شعبية في وصف قسوة البرد وهدوء الحركة خارج البيوت.","source":"عنب بلدي — السعودات والمستقرضات","url":"https://www.enabbaladi.net/795753/"},{"id":"p09","text":"في سعد بلع بتنزل النقطة وبتنبلع","region":"الشام","station":"سعد بلع","theme":"مطر","meaning":"يصوّر امتصاص الأرض لماء المطر في هذه الفترة بحسب الموروث.","source":"عنب بلدي — السعودات والمستقرضات","url":"https://www.enabbaladi.net/795753/"},{"id":"p10","text":"المي تدور بالعود وبيدفى كل مبرود","region":"الشام","station":"سعد السعود","theme":"زراعة","meaning":"يشير إلى بدء دفء الجو وحركة العصارة في الأشجار مع اقتراب الربيع.","source":"عنب بلدي — السعودات والمستقرضات","url":"https://www.enabbaladi.net/795753/"},{"id":"p11","text":"سعد الخبايا بتتفتل الصبايا وبتطلع الحيايا","region":"الشام","station":"سعد الأخبية","theme":"برد","meaning":"يشير إلى خروج الأفاعي من مخابئها وازدياد الدفء في الموروث الشامي؛ و«الخبايا» تسمية شعبية للمنزلة.","source":"التراث الثقافي الأردني غير المادي","url":"https://www.ich.gov.jo/node/69918"},{"id":"p12","text":"شباط ما على كلامو رباط","region":"الشام","station":"شباط","theme":"برد","meaning":"يرمز إلى سرعة تبدّل طقس شباط بين الدفء والبرد والمطر.","source":"سانا — أمثال فصول دمشق","url":"https://sana.sy/culture-and-arts/2636558/"},{"id":"p13","text":"مي نيسان بتحيي قلب الإنسان","region":"الشام","station":"نيسان","theme":"مطر","meaning":"تعبير عن فرحة الناس بمطر نيسان وأثره المحمود في الذاكرة الشعبية.","source":"سانا — أمثال فصول دمشق","url":"https://sana.sy/culture-and-arts/2636558/"},{"id":"p14","text":"تموز تغلي المي بالكوز","region":"الشام","station":"تموز","theme":"حر","meaning":"مبالغة تصف شدة حر شهر تموز.","source":"سانا — أمثال فصول دمشق","url":"https://sana.sy/culture-and-arts/2636558/"},{"id":"p15","text":"آب طباخ العنب والتين","region":"الشام","station":"آب","theme":"زراعة","meaning":"يصف نضج العنب والتين مع حرارة أواخر الصيف.","source":"Aleph Lam — الشهور والأمثال","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p16","text":"بإيار احمل منجلك واندار","region":"الشام","station":"أيار","theme":"زراعة","meaning":"يستحضر موعد جَزّ الأعشاب والاستعداد لبعض أعمال الحصاد.","source":"Aleph Lam — الشهور والأمثال","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p017","text":"إذا طلع الشرطان استوى الزمان وحضرت الأعطان وتهادى الجيران","region":"الخليج","station":"الشرطان","theme":"منازل","meaning":"اعتدال موسمي في وصف أهل البادية.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p018","text":"إذا طلع البطين اقتضى الدين وظهر الزين","region":"الخليج","station":"البطين","theme":"منازل","meaning":"اقتران المنزلة بانشغال الناس بمعايشهم وأعمالهم.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p019","text":"إذا طلع النجم غدية ابتغى الراعي شكية","region":"الخليج","station":"الثريا","theme":"منازل","meaning":"إشارة تراثية إلى احتياج الراعي للماء؛ والنجم هنا الثريا.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p020","text":"إذا طلع النجم عشاء ابتغى الراعي كساء","region":"الخليج","station":"الثريا","theme":"منازل","meaning":"جزء من سجعة الثريا حول لباس الراعي وتغيّر الموسم.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p021","text":"إذا طلع الدبران يبست الغدران وتوقدت الحزان","region":"الخليج","station":"الدبران","theme":"حر","meaning":"يصور القيظ وجفاف الغدران.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p022","text":"إذا طلعت الهقعة تقوض الناس للقلعة وأورست الفقعة","region":"الخليج","station":"الهقعة","theme":"منازل","meaning":"يصف تحول أحوال البادية في أيام الحر.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p023","text":"إذا طلعت الجوزاء توقدت المعزاء وعرقت العلباء","region":"الخليج","station":"الهنعة","theme":"حر","meaning":"الجوزاء تسمية مرتبطة بهذه المرحلة؛ والمثل عن شدة الحر.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p024","text":"إذا طلع الذراع حسرت الشمس القناع وترقرق السراب في كل قاع","region":"الخليج","station":"الذراع","theme":"حر","meaning":"صورة لشدة إشعاع الشمس وظهور السراب.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p025","text":"إذا طلعت النثرة قنأت البسرة وجني النخل بكرة","region":"الخليج","station":"النثرة","theme":"زراعة","meaning":"يربط المنزلة بتلوّن البلح ونضجه.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p026","text":"إذا طلعت الطرفة بكرت الخرفة وهانت للضيف الكلفة","region":"الخليج","station":"الطرف","theme":"زراعة","meaning":"الخرفة الرطب الملتقط؛ ووفرة الرطب تُيسر إكرام الضيف.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p027","text":"إذا طلعت الجبهة كانت الولهة وتنازت السفهة","region":"الخليج","station":"الجبهة","theme":"منازل","meaning":"تعبير من أحوال الإبل ومراعيها عند تغير الفصل.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p028","text":"إذا طلع الخرثان طاب الزمان وجني البسر في كل مكان","region":"الخليج","station":"الزبرة","theme":"زراعة","meaning":"الخرثان اسم آخر للزبرة، وذكر موسم جني البسر.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p029","text":"إذا طلعت الصرفة احتال كل ذي حرفة","region":"الخليج","station":"الصرفة","theme":"منازل","meaning":"تهيؤ الناس لحلول فصل أبرد وتدبير المعايش.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p030","text":"إذا طلع العواء ضرب الخباء وطاب الهواء وكره العراء","region":"الخليج","station":"العواء","theme":"منازل","meaning":"يربط المنزلة بتحسن الهواء وترتيب المبيت.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p031","text":"إذا طلع السماك ذهب العكاك وقل على الماء اللكاك","region":"الخليج","station":"السماك","theme":"منازل","meaning":"العكاك شدة الحر؛ ومع انكساره يقل التزاحم على الماء.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p032","text":"إذا طلع الغفر اقشعر السفر وزال النضر وحسن في العين الجمر","region":"الخليج","station":"الغفر","theme":"برد","meaning":"يصف ميل الجو للبرودة والحاجة للدفء.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p033","text":"إذا طلع الزبانا أحدث لكل ذي عيال شانا فاجمع للشتاء ولا تتوانى","region":"الخليج","station":"الزبانا","theme":"برد","meaning":"يحض على الاستعداد لمؤونة الشتاء.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p034","text":"إذا طلعت النعائم ابيضت البهائم من الصقيع الدايم","region":"الخليج","station":"النعائم","theme":"برد","meaning":"يصف قسوة البرد والصقيع في الموروث الشعبي.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p035","text":"إذا طلعت البلدة أخذت الشيخ الرعدة وحمست الجعدة","region":"الخليج","station":"البلدة","theme":"برد","meaning":"صورة لشدة برد البلدة مع ظهور بعض النبات.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p036","text":"إذا طلع سعد الذابح حمى أهله النابح","region":"الخليج","station":"سعد الذابح","theme":"منازل","meaning":"مثل ينسب إلى تغير أحوال الرعي في هذا الطالع.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p037","text":"إذا طلع سعد بلع اقتحم الربع وصار في الأرض لمع","region":"الخليج","station":"سعد بلع","theme":"منازل","meaning":"يصف ما يراه أهل البادية من ندى وحركة المواشي.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p038","text":"إذا طلع السعود ذاب كل جمود ونضر العود","region":"الخليج","station":"سعد السعود","theme":"زراعة","meaning":"دلالة رمزية على ذهاب البرد وبداية نشاط النبات.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p039","text":"إذا طلع سعد الأخبية دهنت الأسقية وخليت من الناس الأبنية","region":"الخليج","station":"سعد الأخبية","theme":"منازل","meaning":"خروج الناس إلى الهواء مع اعتدال الجو.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p040","text":"إذا طلع الفرغ الأول أكثر الأسفار والتحول","region":"الخليج","station":"الفرغ المقدم","theme":"منازل","meaning":"كناية عن تيسير السفر مع الاعتدال.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p041","text":"إذا طلع الفرغ الثاني تحققت الأماني وامتلأت باللبن الأواني","region":"الخليج","station":"الفرغ المؤخر","theme":"منازل","meaning":"يربط الموسم بوفرة اللبن في حياة الرعاة.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p042","text":"إذا طلعت السمكة أمكنت الحركة وتعلقت الحسكة ونصبت الشبكة","region":"الخليج","station":"الرشاء","theme":"منازل","meaning":"السمكة اسم آخر للرشا؛ ويشير إلى نشاط الصيد والنبات.","source":"مؤسسة الكويت للتقدم العلمي — منازل القمر","url":"https://www.aspdkw.com/ksag/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A7%D8%B9%D8%AA%D9%85%D8%AF/"},{"id":"p043","text":"قران سابع مجيع وشابع","region":"الخليج","station":"الشبط","theme":"برد","meaning":"مثل في حساب قران الثريا يتصل بتغير العشب والرعي.","source":"جريدة الرياض — شيبان الأرصاد","url":"https://www.alriyadh.com/914375"},{"id":"p044","text":"قران خامس ربيع طامس","region":"الخليج","station":"العقارب","theme":"زراعة","meaning":"في حساب القران الشعبي رمز إلى وفرة الربيع والعشب.","source":"جريدة الرياض — شيبان الأرصاد","url":"https://www.alriyadh.com/914375"},{"id":"p045","text":"قران ثالث ربيع ذالف","region":"الخليج","station":"الحميمين","theme":"زراعة","meaning":"يتحدث عن نهاية بعض مظاهر الربيع.","source":"جريدة الرياض — شيبان الأرصاد","url":"https://www.alriyadh.com/914375"},{"id":"p046","text":"قران حادي على الماء ترادى","region":"الخليج","station":"القيظ","theme":"حر","meaning":"يربط مطلع الحر بحاجة المواشي إلى الماء.","source":"جريدة الرياض — شيبان الأرصاد","url":"https://www.alriyadh.com/914375"},{"id":"p047","text":"قران حادي برد بادي","region":"الخليج","station":"الوسم","theme":"برد","meaning":"مثل في بدء البرد مع حساب قران الثريا.","source":"جريدة الرياض — شيبان الأرصاد","url":"https://www.alriyadh.com/914375"},{"id":"p048","text":"انتبه لسهيل يا اللبيب إذا زاد الماء بالقليب","region":"الخليج","station":"سهيل","theme":"مطر","meaning":"تذكير شعبي بمراقبة الماء عند ظهور سهيل.","source":"جريدة الرياض — شيبان الأرصاد","url":"https://www.alriyadh.com/914375"},{"id":"p049","text":"إذا طلع سهيل رفع كيل ووضع كيل","region":"الخليج","station":"سهيل","theme":"منازل","meaning":"تعبير قديم عن تحول الحر إلى البرودة النسبية.","source":"صحيفة الجزيرة — أمثال سهيل","url":"https://www.al-jazirah.com/2018/20180903/wo1.htm"},{"id":"p050","text":"ما غاب من نجوم سهيل أبرد للمس","region":"الخليج","station":"سهيل","theme":"برد","meaning":"في بيشة يربط المثل كل نجم من سهيل بتحول ملموس في الجو.","source":"صحيفة الجزيرة — أمثال سهيل","url":"https://www.al-jazirah.com/2018/20180903/wo1.htm"},{"id":"p051","text":"إذا طلع سهيل خيف السيل وبرد الليل","region":"الخليج","station":"سهيل","theme":"مطر","meaning":"موروث عن بداية الاعتدال واحتمال المطر؛ ليس توقعاً مؤكداً.","source":"صحيفة الجزيرة — أمثال سهيل","url":"https://www.al-jazirah.com/2018/20180903/wo1.htm"},{"id":"p052","text":"بين كانون وكانون عند صاحبك لا تكون","region":"الشام","station":"كانون الثاني","theme":"برد","meaning":"يرمز إلى شدة برد الكوانين وصعوبة التنقل.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p053","text":"في كانون كن ببيتك وكثر خبزك وزيتك","region":"الشام","station":"كانون الثاني","theme":"برد","meaning":"نصيحة شعبية بالاستعداد لمؤونة الشتاء.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p054","text":"إجا كانون كن ببيتك يا مجنون","region":"الشام","station":"كانون الأول","theme":"برد","meaning":"مبالغة تحض على لزوم البيت من البرد.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p055","text":"شباط حلف ما يخلي غسيل برا","region":"الشام","station":"شباط","theme":"برد","meaning":"إشارة إلى كثرة المطر والبرد في شباط.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p056","text":"الصيت لشباط والفعل لآذار","region":"الشام","station":"آذار","theme":"برد","meaning":"يرى المثل أن بعض أيام آذار أشد من شباط.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p057","text":"الدروة أحسن من الفروة","region":"الشام","station":"الخمسينية","theme":"برد","meaning":"احتماء الإنسان من الريح قد يغنيه عن زيادة اللباس.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p058","text":"هوا الخمسان بشقق القمصان","region":"الشام","station":"الخمسينية","theme":"برد","meaning":"يصور شدة هبات الريح في أواخر الشتاء.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p059","text":"الدنيا بآذارها متل العروس بدارها","region":"الشام","station":"آذار","theme":"زراعة","meaning":"صورة لزينة الربيع وبداية تبدل الجو.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p060","text":"خبي فحماتك الكبار لعمك آذار","region":"الشام","station":"آذار","theme":"برد","meaning":"تنبيه شعبي إلى بقاء موجات البرد في آذار.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p061","text":"آذار طلع بقراتك برات الدار","region":"الشام","station":"آذار","theme":"زراعة","meaning":"إشارة موسمية لعودة نشاط الرعي.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p062","text":"مية آذار بتحيي الزرع والأشجار","region":"الشام","station":"آذار","theme":"مطر","meaning":"يعبر عن أهمية أمطار الربيع للزروع والأشجار.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p063","text":"إن أقبلت آذار وراها وإن أمحلت آذار وراها","region":"الشام","station":"آذار","theme":"مطر","meaning":"تعبير عن محورية أمطار آذار مهما كان الموسم السابق.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p064","text":"عشرين آذار بيتساوى الليل والنهار","region":"الشام","station":"آذار","theme":"منازل","meaning":"موروث حول اقتراب الاعتدال الربيعي؛ الموعد الفلكي الدقيق يختلف.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p065","text":"مطرة نيسان بتحيي السكة والفدان","region":"الشام","station":"نيسان","theme":"مطر","meaning":"المثل يبالغ في قيمة مطر نيسان للحراثة والزرع.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p066","text":"برد أيار بيخرب الديار","region":"الشام","station":"أيار","theme":"برد","meaning":"تحذير تراثي من موجة برد متأخرة تؤذي الزروع.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p067","text":"بأيار اقعد بين الورد وتذكر ليالي البرد","region":"الشام","station":"أيار","theme":"زراعة","meaning":"فرح باعتدال الربيع بعد قسوة الشتاء.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p068","text":"إذا صارت ورقة التين قد رجل البطة نام ولا تتغطى","region":"الشام","station":"أيار","theme":"زراعة","meaning":"علامة نباتية شعبية على بداية الدفء.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p069","text":"حصيرة الصيف واسعة","region":"الشام","station":"الصيف","theme":"حر","meaning":"مجاز عن سهولة النوم في الهواء الطلق بالصيف.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p070","text":"آب طباخ العناب","region":"الشام","station":"آب","theme":"زراعة","meaning":"تعبير عن نضج بعض الثمار بحرارة آب.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p071","text":"اللي ما شبع عنب وتين بيشبع من مية تشرين","region":"الشام","station":"تشرين الأول","theme":"مطر","meaning":"يعقب موسم الفاكهة موسم أمطار الخريف.","source":"موقع جبلة — أمثال فصول السنة","url":"https://jablah.net/%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D9%82%D8%B3/"},{"id":"p072","text":"أبرد من مية كانون","region":"الشام","station":"كانون الثاني","theme":"برد","meaning":"كناية عن شدة البرد والبرودة الشديدة.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p073","text":"مطر كانون در مخزون","region":"الشام","station":"كانون الأول","theme":"مطر","meaning":"تعبير عن قيمة أمطار الشتاء في مخزون الأرض.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p074","text":"شباط الشتوية يهب ويكوي","region":"الشام","station":"شباط","theme":"برد","meaning":"مبالغة في وصف لسعة برد الشتاء.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p075","text":"مطر كانون لؤلؤ مكنون","region":"الشام","station":"كانون الأول","theme":"مطر","meaning":"يرفع قيمة أمطار كانون للمزارعين.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p076","text":"بشهر شباط أكلنا دهنتنا وسلمنا على شيبتنا","region":"الشام","station":"شباط","theme":"برد","meaning":"يعكس استهلاك المؤن والبحث عن الدفء.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p077","text":"آذار الزرع يكبل الكيال","region":"الشام","station":"آذار","theme":"زراعة","meaning":"مثل في وفرة الزرع مع المطر الربيعي.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p078","text":"السنة براد ما فيها حصاد","region":"الشام","station":"الشتاء","theme":"زراعة","meaning":"يدل على اعتقاد شعبي بتأثير قلة المطر في المحصول.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p079","text":"أيار توت ومشمش وخيار","region":"الشام","station":"أيار","theme":"زراعة","meaning":"يحتفي ببداية نضج محاصيل الصيف.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p080","text":"حزيران يصبح العجين خمران","region":"الشام","station":"حزيران","theme":"حر","meaning":"الدفء يسرّع تخمر العجين في الموروث.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p081","text":"آب اقطع العنب ولا تهاب","region":"الشام","station":"آب","theme":"زراعة","meaning":"بدء قطاف العنب في كثير من البيئات الزراعية الشامية.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p082","text":"أيار يطير الغمار","region":"الشام","station":"أيار","theme":"زراعة","meaning":"يربط المثل الرياح بما تنقله من مخلفات الحصاد.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p083","text":"حمل آب ذهب بالجياب","region":"الشام","station":"آب","theme":"زراعة","meaning":"يرمز إلى وفرة ثمار أواخر الصيف.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p084","text":"حزيران يحزر على كل عود","region":"الشام","station":"حزيران","theme":"حر","meaning":"مثل في ظهور الحدّ الفاصل بين الربيع والصيف.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p085","text":"بأيلول سيروا ولا تكيلوا","region":"الشام","station":"أيلول","theme":"زراعة","meaning":"حث شعبي على النشاط قبل دخول الأمطار.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p086","text":"برد تشرين أحد من ضرب السكين","region":"الشام","station":"تشرين الأول","theme":"برد","meaning":"يصف بدايات لسعات البرد الخريفية.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p087","text":"آذار الهدار فيه العواصف والأمطار","region":"الشام","station":"آذار","theme":"مطر","meaning":"يصور الرياح والأمطار التي تكثر بعض السنين في آذار.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p088","text":"عرس المجانين بكوانين","region":"الشام","station":"كانون الثاني","theme":"برد","meaning":"يحذر من اختيار ليالي الشتاء القارس للأعراس.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p089","text":"عتمة كانون بترعب المجنون","region":"الشام","station":"كانون الأول","theme":"برد","meaning":"مبالغة في وصف طول ليالي الشتاء وظلامها.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p090","text":"حزيران فيه الحصاد والنيران","region":"الشام","station":"حزيران","theme":"زراعة","meaning":"يقترن الحصاد ببداية اشتداد الحر.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p091","text":"في آب الصيف عاب","region":"الشام","station":"آب","theme":"حر","meaning":"تعبير شعبي عن انقضاء جزء كبير من الصيف.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p092","text":"الثلج خميرة الأرض","region":"الشام","station":"الشتاء","theme":"مطر","meaning":"تراث يربط ذوبان الثلج برطوبة التربة.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p093","text":"دخان يعمي ولا برد يقتل","region":"الشام","station":"الشتاء","theme":"برد","meaning":"الناس قد يتحملون دخان الحطب اتقاء البرد.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p094","text":"شتوة كانون ذخر","region":"الشام","station":"كانون الأول","theme":"مطر","meaning":"يشيد بقيمة أمطار كانون في الأرض.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p095","text":"شتوة شباط محل","region":"الشام","station":"شباط","theme":"مطر","meaning":"صيغة شعبية ضمن سلسلة تصف قيمة أمطار كل شهر.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p096","text":"شتوة آذار خير","region":"الشام","station":"آذار","theme":"مطر","meaning":"يعد المطر في آذار خيراً للمزروعات.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p097","text":"شتوة نيسان بركة","region":"الشام","station":"نيسان","theme":"مطر","meaning":"إشارة إلى أثر أمطار نيسان في الموسم الزراعي.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p098","text":"شتوة أيار هدية","region":"الشام","station":"أيار","theme":"مطر","meaning":"يرى الأمطار الربيعية المتأخرة هدية للمزارع.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p099","text":"كانون الأجرد بيخلي الشجر أمرد","region":"الشام","station":"كانون الثاني","theme":"زراعة","meaning":"يشير إلى تجرد الأشجار من أوراقها في الشتاء.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p100","text":"شمس شباط بتعلم على البلاط","region":"الشام","station":"شباط","theme":"برد","meaning":"صورة لشمس الشتاء رغم البرد.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p101","text":"شباط المجنون كل يوم برأي","region":"الشام","station":"شباط","theme":"برد","meaning":"تصف تقلب الطقس في الشهر نفسه.","source":"توثيق أمثال المواسم السورية — مديرية التراث الشعبي","url":"https://www.ssnp.info/index.php?article=48407&print=true"},{"id":"p102","text":"الشهر اللي ما فيه حرف الشين شمسه ما بتضر","region":"الشام","station":"الشتاء","theme":"حر","meaning":"قاعدة شعبية لبنانية تربط أسماء الشهور بحرارة الشمس.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p103","text":"امش ع غيم كانون ولا تمش ع نقا شباط","region":"الشام","station":"شباط","theme":"برد","meaning":"يحذر من الاعتماد على صفاء الجو في شباط.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p104","text":"يا لوز يا مجنون بتزهر بكانون","region":"الشام","station":"كانون الأول","theme":"زراعة","meaning":"يلفت لخطورة التزهير المبكر على اللوز.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p105","text":"لا تأمل بصحو كانون ولا بغيم شباط","region":"الشام","station":"شباط","theme":"برد","meaning":"تعبير عن تبدل الطقس وصعوبة الاعتماد على علاماته.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p106","text":"برد شباط بيمنع الجراد والقحاط","region":"الشام","station":"شباط","theme":"زراعة","meaning":"اعتقاد قديم بأن برد شباط يقلل الآفات.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p107","text":"راح شباط الغدار وإجا آذار الهدار","region":"الشام","station":"آذار","theme":"برد","meaning":"يصور استمرار تقلبات الطقس إلى آذار.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p108","text":"الزرع اللي بموتو آذار ما بعيش بنيسان","region":"الشام","station":"آذار","theme":"زراعة","meaning":"تعبير تراثي عن أثر برد آذار في المحاصيل.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p109","text":"كل رعدة بآذار مطرة بنيسان","region":"الشام","station":"آذار","theme":"مطر","meaning":"ربط شعبي بين الرعد والأمطار التالية، لا قاعدة علمية.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p110","text":"بنيسان اطف نارك وافتح شبابيك دارك","region":"الشام","station":"نيسان","theme":"منازل","meaning":"يشير إلى اعتدال الجو وتقليل الحاجة للتدفئة.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p111","text":"بنيسان بتصير الدني عروس وبيخففوا الغطا والملبوس","region":"الشام","station":"نيسان","theme":"منازل","meaning":"احتفاء بالربيع واعتدال الحرارة.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p112","text":"المطرة بنيسان بتحيي الإنسان وجواهر غالية الأثمان","region":"الشام","station":"نيسان","theme":"مطر","meaning":"يظهر شدة تقدير الأمطار الربيعية.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p113","text":"المطرة بإيار بتمون الفلاح وبقراتو","region":"الشام","station":"أيار","theme":"مطر","meaning":"يصور أثر أمطار أيار في المزرعة والمواشي.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p114","text":"بحزيران بيطلع موسم الحرير","region":"الشام","station":"حزيران","theme":"زراعة","meaning":"ربط موسم الحرير بالشهر في الريف اللبناني.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p115","text":"بتموز بتدفي العجوز","region":"الشام","station":"تموز","theme":"حر","meaning":"مبالغة في قوة حرارة تموز.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p116","text":"بعشرين آب ادخل الكرم ولا تهاب","region":"الشام","station":"آب","theme":"زراعة","meaning":"تعبير عن اكتمال نضج العنب في أواخر آب.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p117","text":"بأيلول تمون لعيالك واخل الهم عن بالك","region":"الشام","station":"أيلول","theme":"زراعة","meaning":"حث على ادخار مؤونة الشتاء في الخريف.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p118","text":"بأيلول دبر المكيول للعدس والحمص والفول","region":"الشام","station":"أيلول","theme":"زراعة","meaning":"تذكير بالمؤن والبقوليات عند بدء الخريف.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p119","text":"بتشرين ودع العنب والتين","region":"الشام","station":"تشرين الأول","theme":"زراعة","meaning":"إشارة إلى نهاية موسم بعض الفاكهة.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p120","text":"إجا تشرين الثاني ما عدنا نشوف لا حية ولا برغشة ولا دبانة","region":"الشام","station":"تشرين الثاني","theme":"برد","meaning":"يصف قلة ظهور الزواحف والحشرات مع البرد.","source":"ألف لام — الشهور والأمثال الشعبية بلبنان","url":"https://aleph-lam.com/2020/03/07/%D8%A7%D9%84%D8%B4%D9%91%D9%87%D9%88%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%91%D8%A9/"},{"id":"p121","text":"شهر أيار فيه القادم سيار","region":"الشام","station":"أيار","theme":"زراعة","meaning":"القادم أداة للنقل وقت الحصاد في منطقة الكرك.","source":"وكالة عمون — الكرك والفصول والحقول","url":"https://www.ammonnews.net/article/177707"},{"id":"p122","text":"تشرين فالق التين","region":"الشام","station":"تشرين الأول","theme":"زراعة","meaning":"يربط نضج التين وتشققه بتغير الرطوبة.","source":"وكالة عمون — الكرك والفصول والحقول","url":"https://www.ammonnews.net/article/177707"},{"id":"p123","text":"كانون ميبس الجلة","region":"الشام","station":"كانون الأول","theme":"برد","meaning":"شدة البرد تجفف روث المواشي في الوصف الشعبي.","source":"وكالة عمون — الكرك والفصول والحقول","url":"https://www.ammonnews.net/article/177707"},{"id":"p124","text":"اثمن الثمينين مطر كوانين","region":"الشام","station":"كانون الثاني","theme":"مطر","meaning":"يعظم أهمية أمطار كانون للأرض.","source":"وكالة عمون — الكرك والفصول والحقول","url":"https://www.ammonnews.net/article/177707"},{"id":"p125","text":"اللي ما ببذر في أجرد عند الصليبي بحرد","region":"الشام","station":"كانون الأول","theme":"زراعة","meaning":"حث على الحراثة والبذر في موعدها حسب موروث الكرك.","source":"وكالة عمون — الكرك والفصول والحقول","url":"https://www.ammonnews.net/article/177707"},{"id":"p126","text":"سعد بلع لا زرع ولا قلع","region":"الشام","station":"سعد بلع","theme":"زراعة","meaning":"نصيحة موسمية شعبية، لا تصلح وحدها لتحديد موعد الزراعة.","source":"عنب بلدي — السعودات والمستقرضات","url":"https://www.enabbaladi.net/795753/"},{"id":"p127","text":"يا رب نجنا من نزلة المربعانية","region":"الشام","station":"المربعانية","theme":"برد","meaning":"دعاء مأثور عند دخول برد المربعانية.","source":"عنب بلدي — السعودات والمستقرضات","url":"https://www.enabbaladi.net/795753/"},{"id":"p128","text":"المربعانية يا شمس تحرق يا مطر تغرق","region":"الشام","station":"المربعانية","theme":"مطر","meaning":"مبالغة في وصف تفاوت أحوال المربعانية.","source":"عنب بلدي — السعودات والمستقرضات","url":"https://www.enabbaladi.net/795753/"},{"id":"p129","text":"راح شباط ورمينا وراه المخباط","region":"الشام","station":"شباط","theme":"برد","meaning":"قالته العجوز في حكاية المستقرضات ظناً بزوال البرد.","source":"عنب بلدي — السعودات والمستقرضات","url":"https://www.enabbaladi.net/795753/"},{"id":"p130","text":"ما إلك طرش يقوم ولا مركب يعوم إلا بعد مستقرضات الروم","region":"الشام","station":"المستقرضات","theme":"برد","meaning":"نهي شعبي عن الاطمئنان قبل نهاية موجة برد المستقرضات.","source":"عنب بلدي — السعودات والمستقرضات","url":"https://www.enabbaladi.net/795753/"}];
+const STORE='anwa-arab-v4-';
+function load(k,fallback){try{return JSON.parse(localStorage.getItem(STORE+k))??JSON.parse(localStorage.getItem('anwa-arab-v3-'+k))??fallback}catch{return fallback}}
+function save(k,v){try{localStorage.setItem(STORE+k,JSON.stringify(v))}catch{}}
+let state={date:localToday(),city:load('city','حلب'),favs:load('favs',['crop:فول']),alerts:load('alerts',[true,true,true])};
+state.coldThreshold=Number(load('coldThreshold',2));
+if(!Number.isInteger(state.coldThreshold)||state.coldThreshold<1||state.coldThreshold>6)state.coldThreshold=2;
+function localToday(){let d=new Date();const p=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:(WEATHER_CITIES[load('city','حلب')]?.[2]||'Asia/Riyadh')}).formatToParts(d);let a=Object.fromEntries(p.map(x=>[x.type,x.value]));return `${a.year}-${a.month}-${a.day}`}
+function ymdToUTC(s){const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)}
+function isoDate(ms){return new Date(ms).toISOString().slice(0,10)}
+function prettyDate(s){return new Intl.DateTimeFormat('ar-SA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'))}
+function fmtMonths(months){return months.length?months.map(n=>['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][n]).join('، '):'غير موثّق'}
+function season(i){if(i>=16&&i<=18)return 'المربعانية';if(i>=19&&i<=20)return 'الشبط';if(i>=21&&i<=23)return 'العقارب';if(i>=24&&i<=27)return 'الحميمين والذراعان';if(i<=2)return 'الثريا';if(i>=3&&i<=7)return 'الجوزاء والتويبع';if(i>=8&&i<=11)return 'سهيل';return 'الوسم'}
+function stationStarts(year){return NAMES.map((name,i)=>{let [month,day]=DATES[i].split('-').map(Number);return {name,season:season(i),time:Date.UTC(year+(i>=18?1:0),month-1,day),key:'station:'+name}})}
+function stationAt(s){let t=ymdToUTC(s),y=Number(s.slice(0,4)),all=[];for(let startYear=y-2;startYear<=y+1;startYear++)all.push(...stationStarts(startYear));all.sort((a,b)=>a.time-b.time);let i=all.findLastIndex(x=>x.time<=t);return {current:all[i],next:all[i+1],days:Math.max(0,Math.round((all[i+1].time-t)/86400000))}}
+function group(){return CITIES.find(x=>x[0]===state.city)?.[1]||'other'}
+function months(c){return group()==='sa'?c.sa:group()==='sy'?c.sy:[]}
+function harvest(c){return group()==='sa'?c.saHarvest:group()==='sy'?c.syHarvest:[]}
+function safe(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+function setDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return;state.date=value;calendarOffset=0;renderHome();renderAlerts()}
+function setToday(){setDate(localToday())}
+function changeCity(c){if(!WEATHER_CITIES[c])return;state.city=c;save('city',c);$('city').value=c;$('cityHome').value=c;$('cityWeather').value=c;renderHome();renderCrops();clearWeather();updateCityClock();renderAlerts();fetchWeather()}
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='mansions')renderMansions();if(id==='proverbs')renderProverbs();if(id==='crops')renderCrops();if(id==='saved')renderSaved();if(id==='alerts')renderAlerts();window.scrollTo(0,0)}
+function fav(key){state.favs=state.favs.includes(key)?state.favs.filter(x=>x!==key):[...state.favs,key];save('favs',state.favs);renderSaved();renderCrops();renderMansions();renderProverbs(true);renderHome();renderAlerts();renderCropAdvice()}
+function favoriteButton(key){let is=state.favs.includes(key);return `<button type="button" class="heart" aria-label="${is?'إزالة من':'إضافة إلى'} المفضلة" aria-pressed="${is}" onclick="fav('${safe(key)}')">${is?'♥':'♡'}</button>`}
+
+function showProverbForStation(station){$('proverbRegion').value='all';$('proverbSeason').value=station;$('proverbSearch').value='';$('proverbTheme').value='all';showTab('proverbs')}
+function proverbCard(p){let key='proverb:'+p.id,liked=state.favs.includes(key);return `<article class="proverb-card"><div class="row wrap"><span class="tag gold">${safe(p.region)}</span><span class="tag">${safe(p.station)} · ${safe(p.theme)}</span></div><div class="proverb-quote">«${safe(p.text)}»</div>${proverbDetails(p)}<div class="proverb-actions"><button type="button" class="btn alt" onclick="fav('${key}')" aria-pressed="${liked}">${liked?'♥ محفوظ':'♡ للمفضلة'}</button><button type="button" class="btn ghost" onclick="shareProverb('${p.id}')">مشاركة المثل</button></div></article>`}
+function proverbDetails(p){return `<details class="proverb-expand"><summary>اقرأ شرح المثل</summary><div class="proverb-meaning">${safe(p.meaning)}</div><details class="proverb-source-gate"><summary>التحقق من المصدر (اختياري)</summary><div>المصدر المنشور: ${safe(p.source)}</div><a href="${safe(p.url)}" target="_blank" rel="noopener noreferrer">زيارة المصدر الأصلي ↗</a></details></details>`}
+let proverbLimit=20;function moreProverbs(){proverbLimit+=20;renderProverbs(true)}
+function renderProverbs(keepLimit=false){if(!keepLimit)proverbLimit=20;let rg=$('proverbRegion').value,st=$('proverbSeason').value,th=$('proverbTheme').value,q=$('proverbSearch').value.trim();let list=PROVERBS.filter(p=>(rg==='all'||p.region===rg)&&(st==='all'||p.station===st)&&(th==='all'||p.theme===th)&&(!q||[p.text,p.station,p.meaning,p.region].some(v=>v.includes(q))));$('proverbList').innerHTML=list.length?list.slice(0,proverbLimit).map(proverbCard).join('')+(list.length>proverbLimit?`<button class="btn alt" type="button" id="moreProverbs" onclick="moreProverbs()">عرض المزيد (${list.length-proverbLimit} متبقية)</button>`:''):'<div class="empty">لم يُوثّق مثل مطابق ضمن هذه المجموعة بعد. جرّب منطقة أو موسماً آخر.</div>';$('proverbCount').textContent=`${list.length} من ${PROVERBS.length} مثل`}
+function todayProverb(){
+ const date=localToday(),rg=group()==='sy'?'الشام':'الخليج';
+ const st=stationAt(date).current,month=Number(date.slice(5,7));
+ const monthNames=['','كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+ const regional=PROVERBS.filter(p=>p.region===rg);
+ const seasonal=regional.filter(p=>[st.name,st.season,monthNames[month]].includes(p.station));
+ // التناوب اليومي ضمن الأمثال الملائمة للموسم، أو ضمن أمثال المنطقة عند عدم وجود مطابقة.
+ const pool=seasonal.length>1?seasonal:regional;
+ const dayIndex=Math.floor(ymdToUTC(date)/86400000);
+ const pick=pool.length?pool[((dayIndex%pool.length)+pool.length)%pool.length]:PROVERBS[0];
+ return {date,region:rg,pick,seasonal:seasonal.length>1};
+}
+function renderHomeProverb(){
+ const {date,region,pick,seasonal}=todayProverb(); if(!pick)return;
+ const h=$('homeProverb'); if(h.dataset.key===date+'|'+region+'|'+pick.id)return;
+ h.dataset.key=date+'|'+region+'|'+pick.id;
+ h.textContent='«'+pick.text+'»';
+ $('dailyProverbRegion').textContent=region+' · '+date;
+ $('dailyProverbInfo').innerHTML=`<div>${safe(pick.station)} · ${seasonal?'مثل مرتبط بالموسم':'من تراث المنطقة'} · المثل تراث شعبي وليس توقعاً جوياً</div>${proverbDetails(pick)}`;
+}
+async function shareProverb(id){let p=PROVERBS.find(x=>x.id===id);if(!p)return;let content=`«${p.text}»
+${p.meaning}
+أنواء العرب — تصميم وإشراف: سليمان اليونس`;try{if(navigator.share){await navigator.share({title:'أنواء العرب — مثل شعبي',text:content});return}if(navigator.clipboard){await navigator.clipboard.writeText(content);alert('تم نسخ المثل.');return}}catch(e){if(e.name==='AbortError')return}window.prompt('انسخ المثل:',content)}
+
+function renderHome(){ renderMonth(); $('dateHome').value=state.date;$('cityHome').value=state.city;
+ let r=stationAt(state.date);$('nowStation').textContent=r.current.name;$('nowSeason').textContent=r.current.season;$('nextSeason').textContent=`المنزلة التالية: ${r.next.name} في ${prettyDate(isoDate(r.next.time))}، بعد ${r.days} يوم. (تقويم شعبي مرجعي)`;
+ renderHomeProverb();
+ let mo=Number(state.date.slice(5,7));let candidates=CROPS.filter(c=>months(c).includes(mo));
+ let container=$('sowNow');if(group()==='other'){container.innerHTML='<div class="caution">لم نوثّق مواعيد هذه المدينة بعد. لا نعرض توصيات مستعارة من منطقة أخرى.</div>'}else if(!candidates.length){container.innerHTML='<div class="info">لا توجد مواعيد زراعة موثقة لهذا الشهر في البيانات الأولية المتاحة للمنطقة المختارة.</div>'}else{container.innerHTML=`<div class="caption">مواعيد عامة لـ${group()==='sa'?'السعودية':'سوريا'}، وليست توصيات مخصصة لمدينة ${safe(state.city)}:</div>`+candidates.slice(0,6).map(c=>`<div class="row line"><span><b>${safe(c.name)}</b> <span class="caption">${safe(c.cat)}</span></span>${favoriteButton(c.key)}</div>`).join('')+(candidates.length>6?`<span class="tag">و${candidates.length-6} محاصيل أخرى في الدليل</span>`:'')}
+}
+function renderMansions(){let q=$('stationSearch').value.trim();$('stationList').innerHTML=NAMES.map((n,i)=>({name:n,i})).filter(o=>o.name.includes(q)).map(o=>{let yy=Number(state.date.slice(0,4));let cycleYear=ymdToUTC(state.date)<Date.UTC(yy,4,12)?yy-1:yy;let parts=stationStarts(cycleYear)[o.i];return `<div class="line"><div class="row"><div class="stack"><b>${safe(o.name)}</b><span class="small muted">${parts.season} · البداية المرجعية ${prettyDate(isoDate(parts.time))}</span></div>${favoriteButton(parts.key)}</div>${PROVERBS.some(p=>p.station===o.name)?`<button type="button" class="btn alt" onclick="showProverbForStation('${safe(o.name)}')">📜 الأمثال المرتبطة بهذه المنزلة</button>`:''}</div>`}).join('')||'<div class="empty">لا توجد نتائج</div>'}
+function renderCrops(){let q=$('cropSearch').value.trim(),cat=$('category').value,g=group();$('city').value=state.city;let notice=g==='sa'?'المواعيد العامة من دليل وزارة البيئة والمياه والزراعة السعودية، وليست مخصصة لمدينة '+state.city+'.':g==='sy'?'المواعيد العامة من تقويم المحاصيل السوري لدى FAO، وليست مخصصة لمدينة '+state.city+'.':'لا توجد حتى الآن قاعدة موثقة لمواعيد هذه المدينة؛ أسماء المحاصيل متاحة دون توصيات زراعية.';$('cropNotice').textContent=notice;
+ let list=CROPS.filter(c=>(cat==='all'||cat===c.cat)&&c.name.includes(q));$('cropList').innerHTML=list.map(c=>{let sow=months(c),har=harvest(c);return `<div class="line"><div class="row"><div class="stack"><b>🌿 ${safe(c.name)}</b><span class="caption">${c.cat}</span><span class="small">الزراعة: <b>${fmtMonths(sow)}</b></span>${har.length?`<span class="small">الحصاد: <b>${fmtMonths(har)}</b></span>`:''}<span class="caption">${sow.length?'موعد مرجعي عام • راجع نوع الزراعة والطقس':'تاريخ الزراعة غير موثق لهذه المنطقة'}</span></div>${favoriteButton(c.key)}</div></div>`}).join('')||'<div class="empty">لا توجد نتائج مطابقة</div>'}
+function renderSaved(){let list=state.favs.map(k=>{let c=CROPS.find(x=>x.key===k);if(c)return {name:c.name,kind:'محصول',key:k};let p=PROVERBS.find(x=>'proverb:'+x.id===k);if(p)return {name:p.text,kind:'مثل شعبي — '+p.region,key:k};let i=NAMES.indexOf(k.replace(/^station:/,''));if(i>=0&&k.startsWith('station:'))return {name:NAMES[i],kind:'منزلة',key:k};return null}).filter(Boolean);$('savedList').innerHTML=list.length?list.map(x=>`<div class="line row"><span><b>${safe(x.name)}</b><div class="caption">${x.kind}</div></span>${favoriteButton(x.key)}</div>`).join(''):'<div class="empty">لا توجد عناصر محفوظة بعد.</div>'}
+function saveAlertSettings(){state.alerts=['aPlant','aFrost','aSeason'].map(id=>$(id).checked);save('alerts',state.alerts);renderAlerts()}
+function saveColdThreshold(){let t=Number($('coldThreshold').value);if(!Number.isInteger(t)||t<1||t>6)return;state.coldThreshold=t;save('coldThreshold',t);renderWeather();renderAlerts()}
+function renderAlerts(){['aPlant','aFrost','aSeason'].forEach((id,i)=>$(id).checked=state.alerts[i]);$('coldThreshold').value=String(state.coldThreshold);let items=[],r=stationAt(state.date);if(state.alerts[2])items.push(`🌙 دخول ${r.next.name} بعد ${r.days} يوم (${prettyDate(isoDate(r.next.time))})، وفق التقويم الشعبي المرجعي.`);
+ let month=Number(state.date.slice(5,7));let crops=state.favs.map(k=>CROPS.find(c=>c.key===k)).filter(Boolean);let matching=crops.filter(c=>months(c).includes(month));if(state.alerts[0]&&matching.length)items.push(`🌱 هذا الشهر ضمن موعد الزراعة المرجعي لـ: ${matching.map(c=>c.name).join('، ')}.`);if(state.alerts[0]&&!matching.length)items.push('🌱 احفظ محصولاً من الدليل لترى مواعيده المرجعية هنا عندما تتوفر.');if(state.alerts[1])items.push(frostMessage());$('alertList').innerHTML=items.map(s=>`<div class="line small">${safe(s)}</div>`).join('')||'<div class="empty">كل التنبيهات معطلة.</div>';$('alertMessage').textContent='التنبيهات الظاهرة داخل الصفحة معلومات استرشادية وليست إشعارات هاتف. الخيارات محفوظة محلياً إن سمح المتصفح.'}
+
+let weatherData=null;
+let weatherLastRequest=0;
+let weatherController=null;
+function updateCityClock(){
+ const place=WEATHER_CITIES[state.city]; if(!place)return;
+ const now=new Date(),tz=place[2];
+ $('weatherCity').textContent='المدينة: '+state.city;
+ $('cityClock').textContent=new Intl.DateTimeFormat('ar-SA',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:tz}).format(now);
+ $('cityDate').textContent=new Intl.DateTimeFormat('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(now);
+ if($('homeProverb')?.dataset.key?.split('|')[0]!==localToday())renderHomeProverb();
+}
+const wmo = code => {
+ if(code===0)return ['صحو','☀️'];
+ if([1,2].includes(code))return ['غائم جزئياً','🌤️'];
+ if(code===3)return ['غائم','☁️'];
+ if([45,48].includes(code))return ['ضباب','🌫️'];
+ if([51,53,55,56,57].includes(code))return ['رذاذ','🌦️'];
+ if([61,63,65,66,67,80,81,82].includes(code))return ['أمطار','🌧️'];
+ if([71,73,75,77,85,86].includes(code))return ['ثلوج','🌨️'];
+ if([95,96,99].includes(code))return ['عواصف رعدية','⛈️'];
+ return ['حالة جوية متغيرة','🌥️'];
+};
+function n(v,unit='',digits=0){return Number.isFinite(v)?v.toFixed(digits)+unit:'—'}
+function validNumber(v){return v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v):null}
+function forecastSummary(payload){
+ const hourly=payload?.hourly,current=payload?.current;
+ if(!Array.isArray(hourly?.time)||!current?.time)return null;
+ const nowHour=String(current.time).slice(0,13);
+ const candidates=hourly.time.map((time,i)=>({time,temp:validNumber(hourly.temperature_2m?.[i]),rain:validNumber(hourly.precipitation_probability?.[i])})).filter(x=>String(x.time).slice(0,13)>=nowHour);
+ const future48=candidates.slice(0,48),future24=candidates.slice(0,24);
+ const temps=future48.filter(x=>x.temp!==null),rains=future24.filter(x=>x.rain!==null);
+ const minTemp=temps.length?Math.min(...temps.map(x=>x.temp)):null;
+ const minTime=temps.find(x=>x.temp===minTemp)?.time||null;
+ const maxRain=rains.length?Math.max(...rains.map(x=>x.rain)):null;
+ return {minTemp,minTime,maxRain,count:temps.length,outlook:candidates.slice(0,12).filter(x=>x.temp!==null||x.rain!==null)};
+}
+function dailySummary(payload){
+ const daily=payload?.daily; if(!Array.isArray(daily?.time))return [];
+ const today=String(payload?.current?.time||'').slice(0,10);
+ return daily.time.map((date,i)=>({date:String(date),high:validNumber(daily.temperature_2m_max?.[i]),low:validNumber(daily.temperature_2m_min?.[i]),rain:validNumber(daily.precipitation_probability_max?.[i]),code:validNumber(daily.weather_code?.[i])})).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&d.date>=today).slice(0,7);
+}
+function saveLastObservation(d){
+ try{localStorage.setItem('anwa-last-weather:'+d.city,JSON.stringify({city:d.city,time:d.current.time,temp:validNumber(d.current.temperature_2m),fetchedAt:d.fetchedAt}));}catch(_){}
+}
+function lastObservation(city){
+ try{const d=JSON.parse(localStorage.getItem('anwa-last-weather:'+city)||'null');if(d&&d.city===city&&typeof d.time==='string'&&Number.isFinite(d.fetchedAt)&&Date.now()-d.fetchedAt<7*86400000)return d;}catch(_){}
+ return null;
+}
+function renderWeekly(){
+ const rows=weatherFresh()?weatherData.daily||[]:[];
+ $('weeklyOutlook').innerHTML=rows.length?rows.map(d=>{
+  const weekday=new Intl.DateTimeFormat('ar',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d.date+'T12:00:00Z'));
+  const label=d.code===null?'حالة غير متاحة':wmo(d.code)[0];
+  return `<div class="day-tile"><span class="when">${safe(weekday)}</span><span class="weather">${safe(label)}</span><span class="range">${n(d.high,'°م')} / ${n(d.low,'°م')}</span><span class="rain">☔ احتمال الهطول ${d.rain===null?'—':n(d.rain,'%')}</span></div>`;
+ }).join(''):'<div class="info">لا توجد توقعات أسبوعية حديثة أو مكتملة. اضغط تحديث الطقس عند توفر الإنترنت.</div>';
+}
+function weatherFresh(){return !!weatherData&&weatherData.city===state.city&&Date.now()-weatherData.fetchedAt<=60*60*1000}
+function frostLevel(){
+ if(!weatherFresh()||!weatherData.forecast||weatherData.forecast.count<44||!Number.isFinite(weatherData.forecast.minTemp))return null;
+ const min=weatherData.forecast.minTemp;
+ return min<=0?'high':min<=state.coldThreshold?'watch':'low';
+}
+function frostMessage(){
+ if(!weatherFresh())return '❄️ بيانات الطقس غير متاحة أو قديمة. حدّث الطقس قبل تقييم خطر الصقيع.';
+ const f=weatherData.forecast,lvl=frostLevel();
+ if(!lvl)return '❄️ بيانات التوقع غير مكتملة لتقييم خطر الصقيع خلال 48 ساعة.';
+ const temp=n(f.minTemp,'°م',1),at=f.minTime?'، وأبرد ساعة متوقعة نحو '+f.minTime.slice(11,16):'';
+ const suffix=' خلال 48 ساعة في '+state.city+at+' (نموذج جوي تقريبي).';
+ if(lvl==='high')return '⚠️ تنبيه صقيع محتمل: أدنى حرارة هواء متوقعة '+temp+suffix;
+ if(lvl==='watch')return '⚠️ متابعة برد: أدنى حرارة هواء متوقعة '+temp+'، وهي عند عتبة المتابعة المحددة ('+state.coldThreshold+'°م) أو أقل.'+suffix;
+ return '✅ لا يظهر مؤشر صقيع من حرارة الهواء المتوقعة: الأدنى '+temp+suffix+' (لا يضمن سلامة النباتات).';
+}
+function cropAdviceText(){
+ const items=state.favs.map(k=>CROPS.find(c=>c.key===k)).filter(Boolean);
+ if(!items.length)return '🌱 احفظ محاصيلك من قسم الزراعة لعرضها هنا مع تنبيه الصقيع. هذا لا يُحدد حساسية كل محصول.';
+ const names=items.slice(0,5).map(c=>c.name).join('، ')+(items.length>5?' وغيرها':'');
+ const lvl=frostLevel();
+ if(lvl==='high'||lvl==='watch')return '🌱 محاصيلك المحفوظة: '+names+'. راجع احتياجات كل محصول وحالة المزرعة؛ قد يلزم حماية النباتات الحساسة من البرد. هذا تنبيه عام، ولا يفترض أن جميع المحاصيل تتضرر عند درجة واحدة.';
+ if(!weatherFresh()||!lvl)return '🌱 محاصيلك المحفوظة: '+names+'. لا توجد توقعات حديثة مكتملة، لذا لا يُمكن تقييم الخطر الزراعي الآن.';
+ return '🌱 محاصيلك المحفوظة: '+names+'. لا يظهر مؤشر صقيع حراري في التوقع، لكن راقب طقس موقع الزراعة الفعلي.';
+}
+function renderCropAdvice(){
+ const lvl=frostLevel(),text=cropAdviceText();
+ $('cropAdvice').textContent=text;
+ $('cropAdvice').className='weather-advice'+(lvl==='high'||lvl==='watch'?' warn':'');
+ $('alertCropWeather').textContent=text;
+ $('alertCropWeather').className='weather-advice'+(lvl==='high'||lvl==='watch'?' warn':'');
+}
+function renderOutlook(){
+ let rows=weatherFresh()?weatherData.forecast?.outlook||[]:[];
+ $('hourlyOutlook').innerHTML=rows.length?rows.map(x=>`<div class="outlook-cell"><span class="hour">${safe(x.time.slice(11,16))}</span><span class="temp">${x.temp===null?'—':n(x.temp,'°',0)}</span><span class="rain">☔ ${x.rain===null?'—':n(x.rain,'%')}</span></div>`).join(''):'<div class="info">لا توجد توقعات حديثة للساعات القادمة؛ حدّث الطقس عند توفر الإنترنت.</div>';
+}
+function clearWeather(){
+ weatherData=null;
+ if(weatherController){weatherController.abort();weatherController=null;}
+ $('weatherBox').innerHTML='<div class="info">جارٍ تحميل طقس '+safe(state.city)+'…</div>';
+ $('weatherUpdated').textContent='وقت التحديث: قيد الاتصال';
+ $('frostStatus').textContent='يجري حساب مؤشر الصقيع من توقعات المدينة.';
+ $('frostStatus').className='weather-warning offline';
+ $('alertWeather').textContent='جارٍ جلب بيانات الطقس للمدينة المختارة…';
+ $('hourlyOutlook').innerHTML='<div class="info">جارٍ تحميل توقعات الساعات القادمة…</div>';
+ $('weeklyOutlook').innerHTML='<div class="info">جارٍ تحميل توقعات الأسبوع…</div>';
+ renderCropAdvice();
+}
+function renderWeather(){
+ updateCityClock();
+ if(!weatherFresh()){
+   const cached=lastObservation(state.city);
+   $('weatherBox').innerHTML=cached?`<div class="stale-data">⚠️ آخر قراءة محفوظة — <b>ليست حية</b><br>درجة الحرارة السابقة ${cached.temp===null?'—':n(cached.temp,'°م',1)}، وقت النموذج: ${safe(cached.time.replace('T',' '))}. لا تستخدمها لاتخاذ قرار بشأن الصقيع.</div>`:'<div class="info">لا توجد بيانات طقس حديثة للمدينة المختارة. اضغط «تحديث الطقس» عند توفر الإنترنت.</div>';
+   $('frostStatus').className='weather-warning offline';
+   $('frostStatus').textContent='لا يمكن تقدير الصقيع دون الاتصال بمصدر الطقس.';
+   $('alertWeather').textContent='لا توجد بيانات حية حالياً. يمكن تحديثها من الصفحة الرئيسية.';
+   $('weatherUpdated').textContent='وقت التحديث: غير متاح';
+   renderOutlook();renderWeekly();renderCropAdvice();
+   return;
+ }
+ const d=weatherData, c=d.current, f=d.forecast, code=wmo(c.weather_code);
+ $('weatherBox').innerHTML=`<div class="weather-main"><div><div class="weather-temp" dir="ltr">${n(c.temperature_2m,'°')}</div><b>${code[0]}</b></div><div class="weather-icon" aria-hidden="true">${code[1]}</div></div>
+ <div class="weather-tiles"><div class="weather-tile"><span>الرطوبة</span><strong>${n(c.relative_humidity_2m,'%')}</strong></div><div class="weather-tile"><span>الرياح</span><strong>${n(c.wind_speed_10m,' كم/س')}</strong></div><div class="weather-tile"><span>محسوسة</span><strong>${n(c.apparent_temperature,'°م')}</strong></div></div>
+ <div class="row wrap"><span class="tag">☔ أعلى احتمال هطول 24 ساعة: ${f&&f.maxRain!==null?n(f.maxRain,'%'):'—'}</span><span class="tag">❄️ أدنى حرارة متوقعة 48 ساعة: ${f&&Number.isFinite(f.minTemp)?n(f.minTemp,'°م',1):'—'}</span></div>`;
+ renderOutlook();renderWeekly();renderCropAdvice();
+ let lvl=frostLevel(); $('frostStatus').className='weather-warning'+(lvl==='low'?' safe':(!lvl?' offline':''));
+ $('frostStatus').textContent=frostMessage();
+ $('alertWeather').textContent=frostMessage()+' تنبيه داخل التطبيق فقط، وليس إشعاراً تلقائياً.';
+ const time=d.current.time.replace('T',' ')+' (التوقيت المحلي)';
+ $('weatherUpdated').textContent='بيانات النموذج لوقت: '+time+' • آخر اتصال ناجح: '+new Intl.DateTimeFormat('ar-SA',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:WEATHER_CITIES[state.city][2]}).format(new Date(d.fetchedAt));
+}
+async function fetchWeather(manual=false){
+ if(!WEATHER_CITIES[state.city])return;
+ const city=state.city,seq=++weatherLastRequest;
+ if(weatherController)weatherController.abort();
+ weatherController=new AbortController();
+ const controller=weatherController;
+ const [lat,lon]=WEATHER_CITIES[city];
+ const url='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:String(lat),longitude:String(lon),current:'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',hourly:'temperature_2m,precipitation_probability',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',forecast_days:'7',timezone:'auto'}).toString();
+ $('weatherBox').innerHTML='<div class="info">جارٍ جلب بيانات الطقس من Open-Meteo…</div>';
+ $('weatherUpdated').textContent='الاتصال جارٍ…';
+ $('refreshWeather').disabled=true;
+ try{
+   const response=await fetch(url,{signal:controller.signal,cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const data=await response.json();
+   if(!data.current||!Number.isFinite(data.current.temperature_2m)||!data.current.time)throw new Error('بيانات غير مكتملة');
+   if(seq!==weatherLastRequest||state.city!==city)return;
+   weatherData={city,current:data.current,forecast:forecastSummary(data),daily:dailySummary(data),fetchedAt:Date.now()};
+   saveLastObservation(weatherData);
+   renderWeather();renderAlerts();
+ }catch(err){
+   if(controller.signal.aborted||seq!==weatherLastRequest||state.city!==city)return;
+   weatherData=null;renderWeather();renderAlerts();
+   $('weatherUpdated').textContent='تعذر تحديث الطقس. تحقق من الإنترنت أو أعد المحاولة.';
+ }finally{
+   if(seq===weatherLastRequest){$('refreshWeather').disabled=false;weatherController=null;}
+ }
+}
+
+function exportData(){let data=JSON.stringify({version:'0.9',city:state.city,favorites:state.favs,alerts:state.alerts,coldThreshold:state.coldThreshold},null,2);let blob=new Blob([data],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='anwa-al-arab-preferences.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+
+function moveDay(delta){let t=ymdToUTC(state.date)+delta*86400000;let next=isoDate(t);if(next>='2025-01-01'&&next<='2035-12-31')setDate(next)}
+let calendarOffset=0;
+function moveMonth(delta){calendarOffset+=delta;renderMonth()}
+function renderMonth(){let base=new Date(ymdToUTC(state.date));let year=base.getUTCFullYear(),m=base.getUTCMonth();let first=new Date(Date.UTC(year,m+calendarOffset,1));let yy=first.getUTCFullYear(),mm=first.getUTCMonth();$('calendarTitle').textContent=new Intl.DateTimeFormat('ar',{month:'long',year:'numeric',timeZone:'UTC'}).format(first);
+ let start=(first.getUTCDay()+1)%7;let days=['س','ح','ن','ث','ر','خ','ج'];let last=new Date(Date.UTC(yy,mm+1,0)).getUTCDate();let today=localToday();let cells=days.map(d=>`<span class="weekday">${d}</span>`);
+ for(let i=0;i<start;i++)cells.push('<span></span>');for(let d=1;d<=last;d++){let date=isoDate(Date.UTC(yy,mm,d));let isStart=stationAt(date).current.time===ymdToUTC(date);cells.push(`<button class="cal-day${date===state.date?' selected':''}${date===today?' is-today':''}" type="button" onclick="setDate('${date}')" aria-label="${date}" ${date<'2025-01-01'||date>'2035-12-31'?'disabled':''}><span>${d}</span>${isStart?'<span class="dot" aria-label="بداية منزلة"></span>':''}</button>`)}$('monthGrid').innerHTML=cells.join('')}
+function textDay(){let r=stationAt(state.date);return `أنواء العرب 🌙\n${prettyDate(state.date)}\nالمنزلة الشعبية: ${r.current.name}\nالموسم: ${r.current.season}\nالمنزلة القادمة ${r.next.name} بعد ${r.days} يوم\nتقويم شعبي مرجعي، وليس رصداً فلكياً.\nتصميم وإشراف: سليمان اليونس`}
+async function shareDay(){let data={title:'أنواء العرب',text:textDay()};try{if(navigator.share){await navigator.share(data);return}if(navigator.clipboard){await navigator.clipboard.writeText(data.text);alert('تم نسخ البطاقة. يمكنك لصقها في الرسائل.');return}}catch(e){if(e.name==='AbortError')return}window.prompt('انسخ بطاقة الموسم:',data.text)}
+function downloadBlob(filename,data,mime){let blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function eventEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,x=>'\\'+x)}
+function exportCalendar(){let start=ymdToUTC(state.date),end=Date.UTC(Number(state.date.slice(0,4))+1,Number(state.date.slice(5,7))-1,Number(state.date.slice(8,10)));let events=[];for(let y=Number(state.date.slice(0,4))-1;y<=Number(state.date.slice(0,4))+2;y++)events.push(...stationStarts(y));events=events.filter(e=>e.time>=start&&e.time<end).sort((a,b)=>a.time-b.time);let content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Anwa AlArab//Seasons 0.9//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:أنواء العرب — الأنواء الشعبية'];for(let e of events){let date=isoDate(e.time).replace(/-/g,''),dayAfter=isoDate(e.time+86400000).replace(/-/g,'');content.push('BEGIN:VEVENT',`UID:anwa-${date}-${NAMES.indexOf(e.name)}@anwa-al-arab`, 'DTSTAMP:20261211T000000Z',`DTSTART;VALUE=DATE:${date}`,`DTEND;VALUE=DATE:${dayAfter}`,`SUMMARY:${eventEscape('دخول '+e.name+' — تقويم شعبي')}`,`DESCRIPTION:${eventEscape('موعد شعبي مرجعي؛ يختلف بحسب المنطقة. ليس حساباً فلكياً مباشراً. تصميم وإشراف: سليمان اليونس.')}`,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY',`DESCRIPTION:${eventEscape('غداً دخول '+e.name+' وفق التقويم الشعبي المرجعي')}`,'END:VALARM','END:VEVENT')}
+ content.push('END:VCALENDAR');downloadBlob('anwa-al-arab-seasons.ics',content.join('\r\n')+'\r\n','text/calendar;charset=utf-8');$('alertMessage').textContent=`تم تجهيز ${events.length} موعداً تقويمياً للـ12 شهراً المقبلة. افتح الملف في تطبيق التقويم لإضافته؛ التنبيهات تعتمد على تطبيق تقويم جهازك.`}
+async function importData(file){let status=$('backupStatus');if(!file)return;try{if(file.size>50000)throw new Error('الملف كبير جداً');let data=JSON.parse(await file.text());if(!data||!Array.isArray(data.favorites)||!Array.isArray(data.alerts)||typeof data.city!=='string')throw new Error('بيانات غير مكتملة');if(!CITIES.some(x=>x[0]===data.city))throw new Error('مدينة غير معروفة');if(data.alerts.length!==3||data.alerts.some(v=>typeof v!=='boolean'))throw new Error('إعدادات تنبيهات غير صالحة');let allowed=new Set([...CROPS.map(x=>x.key),...NAMES.map(x=>'station:'+x),...PROVERBS.map(x=>'proverb:'+x.id)]);if(data.favorites.length>100||data.favorites.some(v=>typeof v!=='string'||!allowed.has(v)))throw new Error('عناصر مفضلة غير معروفة');state.city=data.city;state.favs=[...new Set(data.favorites)];state.alerts=data.alerts;state.coldThreshold=Number.isInteger(data.coldThreshold)&&data.coldThreshold>=1&&data.coldThreshold<=6?data.coldThreshold:2;save('coldThreshold',state.coldThreshold);save('city',state.city);save('favs',state.favs);save('alerts',state.alerts);$('city').value=state.city;$('cityHome').value=state.city;$('cityWeather').value=state.city;renderHome();renderCrops();renderMansions();renderSaved();renderProverbs();renderAlerts();clearWeather();updateCityClock();fetchWeather();status.textContent='✅ تم استيراد الإعدادات والمفضلة بنجاح.'}catch(err){status.textContent='تعذر الاستيراد: '+err.message}finally{$('backupInput').value=''}}
+
+// Progressive Web App support (on HTTPS and localhost only). No push notification subscription.
+let pwaDeferredInstall=null;
+let pwaRegistration=null;
+function pwaStandalone(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function updatePwaDisplay(){
+ const connected=navigator.onLine;
+ const status=$('pwaConnectivity');
+ if(status){
+   status.classList.toggle('offline',!connected);
+   status.textContent=connected?'🌐 المتصفح يشير إلى وجود اتصال بالشبكة. قد يحتاج الطقس إلى تحديث يدوي.':'📴 لا يوجد اتصال بحسب المتصفح. الأنواء والأمثال والتقويم متاحة دون شبكة إذا حُفظت نسخة التطبيق مسبقاً؛ الطقس الحي غير متاح.';
+ }
+ const note=$('pwaInstallStatus');
+ if(note){
+   let msg='';
+   if(pwaStandalone())msg='✅ يعمل التطبيق من الشاشة الرئيسية.';
+   else if(location.protocol==='file:')msg='📄 هذا ملف HTML محلي؛ لتثبيته كتطبيق يلزم نشر مجلد PWA كاملاً عبر HTTPS.';
+   else if(!window.isSecureContext)msg='⚠️ التثبيت والعمل دون اتصال يحتاجان HTTPS (أو localhost أثناء الاختبار).';
+   else if(pwaRegistration&&navigator.serviceWorker?.controller)msg='✅ الملفات الثابتة جاهزة للعمل دون اتصال بعد التحميل. على الآيفون: Safari ← مشاركة ← إضافة إلى الشاشة الرئيسية.';
+   else if(pwaRegistration)msg='⏳ عامل التشغيل مسجّل. أعد فتح الصفحة مرة إذا لم يعمل وضع عدم الاتصال.';
+   else msg='🌿 يمكن تثبيت التطبيق بعد رفع جميع ملفاته إلى HTTPS وفتحه أول مرة.';
+   note.textContent=msg;
+   note.classList.toggle('offline',!connected);
+ }
+ const b=$('pwaInstallButton');if(b)b.hidden=!(pwaDeferredInstall&&!pwaStandalone());
+}
+async function installPWA(){
+ if(!pwaDeferredInstall)return;
+ const evt=pwaDeferredInstall;
+ pwaDeferredInstall=null;
+ try{await evt.prompt();await evt.userChoice;}catch(_){}
+ updatePwaDisplay();
+}
+async function initPWA(){
+ updatePwaDisplay();
+ if(!('serviceWorker' in navigator)||!window.isSecureContext||location.protocol==='file:')return;
+ try{
+  pwaRegistration=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+  updatePwaDisplay();
+  // On first visit the cache may install before the controller takes over.
+  if(!navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(updatePwaDisplay).catch(()=>{});
+ }catch(e){
+  const status=$('pwaInstallStatus');
+  if(status)status.textContent='تعذّر تجهيز التخزين دون اتصال. تأكد من رفع مجلد التطبيق كاملاً على HTTPS.';
+ }
+}
+window.addEventListener('online',updatePwaDisplay);
+window.addEventListener('offline',updatePwaDisplay);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwaDeferredInstall=e;updatePwaDisplay()});
+window.addEventListener('appinstalled',()=>{pwaDeferredInstall=null;updatePwaDisplay()});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',updatePwaDisplay);
+
+function init(){initPWA();let selects=['city','cityHome','cityWeather'];selects.forEach(id=>$(id).innerHTML=CITIES.map(([c])=>`<option value="${c}">${c}</option>`).join(''));if(!CITIES.some(c=>c[0]===state.city))state.city='حلب';selects.forEach(id=>$(id).value=state.city);$('proverbSeason').innerHTML='<option value="all">جميع المواسم</option>'+[...new Set(PROVERBS.map(p=>p.station))].map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');renderHome();renderMansions();renderCrops();renderSaved();renderProverbs();renderAlerts();updateCityClock();fetchWeather();setInterval(updateCityClock,30000);setInterval(()=>{if(!document.hidden)fetchWeather()},15*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!weatherData||Date.now()-weatherData.fetchedAt>15*60*1000))fetchWeather()});}
+init();
+</script>
+</body>
+</html>
