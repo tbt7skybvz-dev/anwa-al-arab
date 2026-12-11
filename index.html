@@ -378,7 +378,7 @@ function renderMonthlyCrops(){
  heading.textContent=MONTHS_AR[m]||'هذا الشهر';heading.dataset.day=day;
  const gulf=region==='sa';
  const source=$('monthlyCropSource');
- source.href=gulf?'https://saudipedia.com/en/seasonal-agriculture-in-saudi-arabia':'https://sae-afs.org/ar/agricultural-calendar-december/';
+ source.href=gulf?'https://saudipedia.com/en/seasonal-agriculture-in-saudi-arabia':m===12?'https://sae-afs.org/ar/agricultural-calendar-december/':'https://sae-afs.org/ar/category/agriculture-calendar/';
  source.textContent=gulf?'المرجع الزراعي السعودي ↗':'المرجع الزراعي السوري ↗';
  $('monthlyCropRegion').textContent='المدينة: '+state.city+' · '+(gulf?'الخليج والجزيرة العربية (مرجع سعودي)':'بلاد الشام (مرجع سوري)');
  $('monthlyCropNote').textContent='مواعيد زراعة إقليمية تقريبية وليست توصيات خاصة بمدينة '+state.city+'؛ تختلف حسب الارتفاع والصنف والري والصقيع. يرجى التحقق من ظروف الموقع قبل الزراعة.';
