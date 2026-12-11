@@ -1,6 +1,6 @@
 // Anwa AlArab PWA v0.11: cache the static app shell; never cache external weather.
 const VERSION='anwa-al-arab-v011';
-const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
+const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.svg','./icons/icon-192.png'];
 self.addEventListener('install', event=>{
  event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
