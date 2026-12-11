@@ -529,7 +529,8 @@ async function initPWA(){
  updatePwaDisplay();
  if(!('serviceWorker' in navigator)||!window.isSecureContext||location.protocol==='file:')return;
  try{
-  pwaRegistration=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+  pwaRegistration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  await pwaRegistration.update();
   updatePwaDisplay();
   // On first visit the cache may install before the controller takes over.
   if(!navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(updatePwaDisplay).catch(()=>{});
